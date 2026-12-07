@@ -10,10 +10,15 @@ export default function DocsLayout({ children }: LayoutProps<"/components">) {
     <div className="flex min-h-dvh w-full flex-col">
       <SiteHeader />
       <div className="mx-auto flex w-full max-w-[90rem] flex-1 gap-8 px-4 pb-16 sm:px-6">
-        <aside className="sticky top-[72px] hidden h-[calc(100dvh-96px)] w-56 flex-none overflow-y-auto lg:block">
+        <aside className="thin-scroll sticky top-[76px] hidden max-h-[calc(100dvh-96px)] w-64 flex-none self-start overflow-y-auto pb-2 lg:block">
           <DocsNav groups={groups} items={docs.map(({ slug, title, group }) => ({ slug, title, group }))} />
         </aside>
-        <main id="main" className="min-w-0 flex-1">{children}</main>
+        <main id="main" className="min-w-0 flex-1">
+          <div className="pt-2 lg:hidden">
+            <DocsNav variant="bar" groups={groups} items={docs.map(({ slug, title, group }) => ({ slug, title, group }))} />
+          </div>
+          {children}
+        </main>
       </div>
     </div>
   );
