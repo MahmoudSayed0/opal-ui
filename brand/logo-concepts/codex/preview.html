@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opal UI — Six mark concepts</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 40px; background: #ecebf2; color: #1d1b2e; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header, main { max-width: 1440px; margin: 0 auto; }
+    header { margin-bottom: 28px; }
+    h1 { margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -1px; }
+    header p { margin: 0; color: #686578; font-size: 14px; }
+    main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    article { overflow: hidden; border: 1px solid #dcd9e7; border-radius: 16px; }
+    .caption { min-height: 92px; padding: 20px; background: #fff; }
+    h2 { margin: 0 0 6px; font-size: 16px; font-weight: 600; letter-spacing: -.3px; }
+    h2 span { margin-right: 10px; color: #878294; font-size: 12px; font-weight: 400; }
+    .caption p { margin: 0; color: #686578; font-size: 13px; line-height: 1.5; }
+    .sample { padding: 20px; }
+    .light { background: #f6f5fb; color: #1d1b2e; }
+    .dark { background: #0d0c16; color: #f6f5fb; }
+    .hero { display: flex; align-items: center; gap: 12px; min-height: 160px; }
+    img { display: block; flex: 0 0 auto; }
+    .wordmark { white-space: nowrap; font-size: 30px; font-weight: 600; letter-spacing: -1.2px; }
+    .wordmark b { font-weight: 400; }
+    .small { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+    .small .wordmark { font-size: 20px; letter-spacing: -.7px; }
+    .tiny .wordmark { font-size: 16px; letter-spacing: -.4px; }
+    .sizes { display: grid; gap: 4px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #1d1b2e15; }
+    .dark .sizes { border-color: #ffffff18; }
+    .size { margin-left: auto; font-size: 10px; font-weight: 400; letter-spacing: .5px; opacity: .55; }
+    @media (max-width: 1150px) { body { padding: 24px; } main { gap: 16px; } .sample { padding: 12px; } .hero { gap: 0; } .hero .wordmark { font-size: 24px; } }
+    @media (max-width: 950px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { body { padding: 16px; } main { grid-template-columns: 1fr; } .sample { padding: 20px; } .hero { gap: 12px; } .hero .wordmark { font-size: 30px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Opal UI / Mark studies</h1>
+    <p>Six directions. Each shown at 160, 32 and 16 pixels on light and dark.</p>
+  </header>
+  <main>
+    <article>
+      <div class="caption"><h2><span>01</span>Parallax</h2><p>Two offset panes create a third colour where they meet.</p></div>
+      <div class="sample light">
+        <div class="hero"><img src="codex-1.svg" width="160" height="160" alt="Parallax mark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-1.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-1.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+      <div class="sample dark">
+        <div class="hero"><img src="codex-1.svg" width="160" height="160" alt="Parallax mark on dark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-1.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-1.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+    </article>
+    <article>
+      <div class="caption"><h2><span>02</span>Return</h2><p>A folded ribbon turns a continuous flow into a solid form.</p></div>
+      <div class="sample light">
+        <div class="hero"><img src="codex-2.svg" width="160" height="160" alt="Return mark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-2.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-2.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+      <div class="sample dark">
+        <div class="hero"><img src="codex-2.svg" width="160" height="160" alt="Return mark on dark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-2.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-2.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+    </article>
+    <article>
+      <div class="caption"><h2><span>03</span>Loom</h2><p>Four woven rails express components working together.</p></div>
+      <div class="sample light">
+        <div class="hero"><img src="codex-3.svg" width="160" height="160" alt="Loom mark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-3.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-3.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+      <div class="sample dark">
+        <div class="hero"><img src="codex-3.svg" width="160" height="160" alt="Loom mark on dark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-3.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-3.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+    </article>
+    <article>
+      <div class="caption"><h2><span>04</span>Dock</h2><p>An open portal and a pill suggest a place to plug in.</p></div>
+      <div class="sample light">
+        <div class="hero"><img src="codex-4.svg" width="160" height="160" alt="Dock mark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-4.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-4.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+      <div class="sample dark">
+        <div class="hero"><img src="codex-4.svg" width="160" height="160" alt="Dock mark on dark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-4.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-4.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+    </article>
+    <article>
+      <div class="caption"><h2><span>05</span>Mosaic</h2><p>Three tailored tiles turn a dashboard into a compact seal.</p></div>
+      <div class="sample light">
+        <div class="hero"><img src="codex-5.svg" width="160" height="160" alt="Mosaic mark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-5.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-5.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+      <div class="sample dark">
+        <div class="hero"><img src="codex-5.svg" width="160" height="160" alt="Mosaic mark on dark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-5.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-5.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+    </article>
+    <article>
+      <div class="caption"><h2><span>06</span>Folio</h2><p>A fan of tabs opens up a flexible kit of parts.</p></div>
+      <div class="sample light">
+        <div class="hero"><img src="codex-6.svg" width="160" height="160" alt="Folio mark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-6.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-6.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+      <div class="sample dark">
+        <div class="hero"><img src="codex-6.svg" width="160" height="160" alt="Folio mark on dark"><span class="wordmark">Opal <b>UI</b></span></div>
+        <div class="sizes">
+          <div class="small"><img src="codex-6.svg" width="32" height="32" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">32 PX</span></div>
+          <div class="small tiny"><img src="codex-6.svg" width="16" height="16" alt=""><span class="wordmark">Opal <b>UI</b></span><span class="size">16 PX</span></div>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
