@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Empty state",
+  "description": "Icon, one line, a hint and an optional action for empty lists.",
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/registry/opal/empty-state.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/** What a list shows when there is nothing in it: an icon, one line, one hint, an optional action. */\nexport function EmptyState({\n  icon,\n  title,\n  description,\n  action,\n  className,\n}: {\n  icon: ReactNode;\n  title: string;\n  description?: string;\n  action?: ReactNode;\n  className?: string;\n}) {\n  return (\n    <div className={cn(\"flex flex-col items-center gap-3 px-6 py-12 text-center\", className)}>\n      <span className=\"well grid size-12 place-items-center rounded-2xl text-muted-foreground\">{icon}</span>\n      <div className=\"flex max-w-sm flex-col gap-1\">\n        <p className=\"font-semibold\">{title}</p>\n        {description && <p className=\"text-sm text-faint\">{description}</p>}\n      </div>\n      {action}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

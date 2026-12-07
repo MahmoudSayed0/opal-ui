@@ -1,0 +1,162 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "opal",
+  "homepage": "https://github.com/MahmoudSayed0/opal-ui",
+  "items": [
+    {
+      "name": "opal-theme",
+      "type": "registry:file",
+      "title": "Opal theme",
+      "description": "Opal tokens, palettes (light and dark) and the glass, tile and well styles every component uses. Import it after Tailwind.",
+      "files": [
+        {
+          "path": "src/styles/opal.css",
+          "type": "registry:file",
+          "target": "styles/opal.css"
+        }
+      ]
+    },
+    {
+      "name": "count-up",
+      "type": "registry:ui",
+      "title": "Count up",
+      "description": "A number that counts up to its value, respecting reduced motion.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/count-up.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kpi-tile",
+      "type": "registry:ui",
+      "title": "KPI tile",
+      "description": "Coloured KPI card with a counting value, change badge, mini chart and footer. Includes MiniBars, Sparkline, MiniRing and Equaliser.",
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/kpi-tile.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/opal/count-up.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-pill",
+      "type": "registry:ui",
+      "title": "Status pill",
+      "description": "Tinted status labels with a dot or an icon, for badges and table cells.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/status-pill.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "description": "Equal width tabs with a sliding highlight, counts and arrow key support in both reading directions.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nav-pills",
+      "type": "registry:ui",
+      "title": "Nav pills",
+      "description": "Pill navigation whose dark highlight stretches toward the new item, then settles.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/nav-pills.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme toggle",
+      "description": "Light and dark switch where the new theme grows out of the button as a circle.",
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/theme-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty state",
+      "description": "Icon, one line, a hint and an optional action for empty lists.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/empty-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:ui",
+      "title": "Confirm dialog",
+      "description": "One dialog for every confirmation, with an optional required reason.",
+      "registryDependencies": [
+        "dialog",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/confirm-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

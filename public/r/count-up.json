@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "count-up",
+  "title": "Count up",
+  "description": "A number that counts up to its value, respecting reduced motion.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "src/registry/opal/count-up.tsx",
+      "content": "\"use client\";\n\nimport { useEffect } from \"react\";\nimport { animate, motion, useMotionValue, useReducedMotion, useTransform } from \"motion/react\";\n\n/** A number that counts up to its value. Respects reduced motion. */\nexport function CountUp({\n  value,\n  format = (n) => String(Math.round(n)),\n  duration = 1.2,\n  delay = 0,\n  className,\n}: {\n  value: number;\n  format?: (n: number) => string;\n  duration?: number;\n  delay?: number;\n  className?: string;\n}) {\n  const reduce = useReducedMotion();\n  const mv = useMotionValue(reduce ? value : 0);\n  const text = useTransform(mv, (v) => format(v));\n  useEffect(() => {\n    if (reduce) {\n      mv.set(value);\n      return;\n    }\n    const c = animate(mv, value, { duration, delay, ease: [0.33, 1, 0.68, 1] });\n    return () => c.stop();\n  }, [value, duration, delay, reduce, mv]);\n  return <motion.span className={className}>{text}</motion.span>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

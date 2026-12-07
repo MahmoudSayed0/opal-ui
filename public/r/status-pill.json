@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-pill",
+  "title": "Status pill",
+  "description": "Tinted status labels with a dot or an icon, for badges and table cells.",
+  "dependencies": [
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/registry/opal/status-pill.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport type { Icon } from \"@phosphor-icons/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type StatusTone = \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"neutral\";\n\nconst soft: Record<StatusTone, string> = {\n  brand: \"bg-brand-soft text-accent-foreground\",\n  success: \"bg-success-soft text-success\",\n  warning: \"bg-warning-soft text-warning\",\n  danger: \"bg-danger-soft text-danger\",\n  info: \"bg-info-soft text-info\",\n  neutral: \"bg-neutral-soft text-muted-foreground\",\n};\nconst dot: Record<StatusTone, string> = {\n  brand: \"bg-brand\",\n  success: \"bg-success\",\n  warning: \"bg-warning\",\n  danger: \"bg-danger\",\n  info: \"bg-info\",\n  neutral: \"bg-muted-foreground/60\",\n};\n\n/** A tinted status label with a dot or an icon, so meaning never relies on colour alone. */\nexport function StatusPill({ tone, icon: I, children, className }: { tone: StatusTone; icon?: Icon; children: ReactNode; className?: string }) {\n  return (\n    <span className={cn(\"inline-flex h-6 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 text-xs font-medium\", soft[tone], className)}>\n      {I ? <I weight=\"bold\" aria-hidden className=\"size-3.5 shrink-0\" /> : <span aria-hidden className={cn(\"size-1.5 rounded-full\", dot[tone])} />}\n      {children}\n    </span>\n  );\n}\n\n/** A status for tables: an icon in a tinted circle (or a dot) and a label. */\nexport function StatusDot({ tone, icon: I, children }: { tone: StatusTone; icon?: Icon; children: ReactNode }) {\n  return (\n    <span className=\"inline-flex items-center gap-2 whitespace-nowrap text-[12.5px] font-semibold\">\n      {I ? (\n        <span aria-hidden className={cn(\"grid size-6 shrink-0 place-items-center rounded-full\", soft[tone])}>\n          <I weight=\"bold\" className=\"size-3.5\" />\n        </span>\n      ) : (\n        <span aria-hidden className={cn(\"size-2 rounded-full\", dot[tone])} />\n      )}\n      {children}\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
