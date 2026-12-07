@@ -167,7 +167,7 @@ function NavPills({ onMore, moreOpen }: { onMore: () => void; moreOpen: boolean 
   return (
     <nav
       aria-label={t.nav.main}
-      className="noscroll min-w-0 max-w-full overflow-x-auto rounded-full bg-glass shadow-[inset_0_0_0_1px_var(--cb-rim)]"
+      className="noscroll min-w-0 max-w-full overflow-x-auto rounded-full bg-glass shadow-[inset_0_0_0_1px_var(--op-rim)]"
     >
       <div ref={track} className="relative flex w-max gap-0.5 p-1">
         {row(false)}
@@ -299,8 +299,8 @@ function AppearancePanel({
                 className={cn(
                   "relative flex items-center gap-2.5 rounded-[14px] p-2 pe-3 text-[13px] font-semibold transition-[background-color,box-shadow] duration-300",
                   on
-                    ? "bg-glass-3 shadow-[inset_0_0_0_1.5px_var(--cb-text)]"
-                    : "bg-glass-2 shadow-[inset_0_0_0_1px_var(--cb-line-2)] hover:bg-glass-3",
+                    ? "bg-glass-3 shadow-[inset_0_0_0_1.5px_var(--op-text)]"
+                    : "bg-glass-2 shadow-[inset_0_0_0_1px_var(--op-line-2)] hover:bg-glass-3",
                 )}
               >
                 <span
@@ -358,7 +358,7 @@ function DockButton({
         </span>
       ) : null}
       {dot && (
-        <span className="absolute end-[11px] top-[10px] size-2 rounded-full bg-danger shadow-[0_0_0_2px_var(--cb-dock)]" aria-hidden="true" />
+        <span className="absolute end-[11px] top-[10px] size-2 rounded-full bg-danger shadow-[0_0_0_2px_var(--op-dock)]" aria-hidden="true" />
       )}
       <span className="dock-tip">{label}</span>
     </>
@@ -418,7 +418,7 @@ function Dock() {
       <motion.nav
         aria-label={t.nav.tools}
         data-dock=""
-        className="relative flex gap-1 rounded-full bg-[var(--cb-dock)] p-1.5 text-[var(--cb-on-dock)] shadow-[0_20px_40px_-18px_rgba(10,20,30,.5)] lg:flex-col lg:p-2 dark:shadow-[inset_0_0_0_1px_var(--cb-line),0_20px_40px_-18px_rgba(0,0,0,.6)] dark:backdrop-blur-[18px]"
+        className="relative flex gap-1 rounded-full bg-[var(--op-dock)] p-1.5 text-[var(--op-on-dock)] shadow-[0_20px_40px_-18px_rgba(10,20,30,.5)] lg:flex-col lg:p-2 dark:shadow-[inset_0_0_0_1px_var(--op-line),0_20px_40px_-18px_rgba(0,0,0,.6)] dark:backdrop-blur-[18px]"
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.7, ease: EXPO, delay: 0.1 }}
@@ -497,7 +497,7 @@ function Dock() {
                           key={i}
                           className={cn(
                             "flex gap-[11px] border-b px-4 py-3 last:border-b-0",
-                            unread && i < 3 && "bg-[color-mix(in_srgb,var(--cb-primary-soft)_55%,transparent)]",
+                            unread && i < 3 && "bg-[color-mix(in_srgb,var(--op-primary-soft)_55%,transparent)]",
                           )}
                         >
                           <span className="well grid size-8 flex-none place-items-center rounded-full text-brand">
@@ -544,7 +544,7 @@ function Topbar() {
       </div>
       <div className="flex items-center gap-2.5 justify-self-end">
         <span
-          className="grid size-11 place-items-center rounded-full bg-glass-2 p-0.5 shadow-[inset_0_0_0_1px_var(--cb-rim)]"
+          className="grid size-11 place-items-center rounded-full bg-glass-2 p-0.5 shadow-[inset_0_0_0_1px_var(--op-rim)]"
           title={`${t.nav.signedInAs} ${t.nav.adminName}`}
         >
           <span className="av size-[38px] text-xs" style={{ ["--h" as string]: "206" }}>

@@ -22,7 +22,7 @@ const Toaster = (props: ToasterProps) => (
       unstyled: true,
       classNames: {
         toast:
-          "pointer-events-auto flex w-max max-w-[min(420px,calc(100vw-36px))] items-center gap-2.5 rounded-full bg-pill py-2.5 ps-2.5 pe-4 text-[13.5px] font-semibold text-on-pill shadow-[var(--cb-shadow-pop)] font-sans",
+          "pointer-events-auto flex w-max max-w-[min(420px,calc(100vw-36px))] items-center gap-2.5 rounded-full bg-pill py-2.5 ps-2.5 pe-4 text-[13.5px] font-semibold text-on-pill shadow-[var(--op-shadow-pop)] font-sans",
         title: "text-[13.5px] font-semibold",
         description: "text-xs opacity-75",
         icon: "flex-none",

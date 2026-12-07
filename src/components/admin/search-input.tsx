@@ -22,7 +22,7 @@ export function SearchInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-10 w-full rounded-full border-0 bg-glass-2 ps-10 pe-3 text-[13.5px] shadow-[inset_0_0_0_1px_var(--cb-line-2)] outline-none transition-shadow placeholder:text-faint focus:shadow-[inset_0_0_0_1.5px_var(--cb-text)]"
+        className="h-10 w-full rounded-full border-0 bg-glass-2 ps-10 pe-3 text-[13.5px] shadow-[inset_0_0_0_1px_var(--op-line-2)] outline-none transition-shadow placeholder:text-faint focus:shadow-[inset_0_0_0_1.5px_var(--op-text)]"
       />
     </label>
   );
@@ -45,7 +45,7 @@ export function SelectInput({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-10 w-full appearance-none rounded-full border-0 bg-glass-2 ps-4 pe-9 text-[13.5px] font-semibold shadow-[inset_0_0_0_1px_var(--cb-line-2)] outline-none transition-shadow focus:shadow-[inset_0_0_0_1.5px_var(--cb-text)] sm:w-48"
+        className="h-10 w-full appearance-none rounded-full border-0 bg-glass-2 ps-4 pe-9 text-[13.5px] font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)] outline-none transition-shadow focus:shadow-[inset_0_0_0_1.5px_var(--op-text)] sm:w-48"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

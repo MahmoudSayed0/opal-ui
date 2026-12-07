@@ -118,7 +118,7 @@ export function MiniBars({ values, delay = 0.45 }: { values: number[]; delay?: n
         <span key={i} className="well relative w-[13px] overflow-hidden rounded-[5px]">
           <motion.span
             className="absolute inset-0 rounded-[5px]"
-            style={{ background: i === values.length - 1 ? "var(--cb-primary)" : "var(--cb-c2)" }}
+            style={{ background: i === values.length - 1 ? "var(--op-primary)" : "var(--op-c2)" }}
             initial={{ y: "100%" }}
             animate={{ y: `${fillY(v * 0.92, max)}%` }}
             transition={{ duration: 1, ease: EXPO, delay: delay + i * 0.08 }}
@@ -142,13 +142,13 @@ export function Spark({ values, delay = 0.45 }: { values: number[]; delay?: numb
     <svg viewBox="0 0 84 40" className="h-10 w-[84px] overflow-visible">
       <defs>
         <linearGradient id={`${id}g`} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" style={{ stopColor: "var(--cb-c1)", stopOpacity: 0.28 }} />
-          <stop offset="1" style={{ stopColor: "var(--cb-c1)", stopOpacity: 0 }} />
+          <stop offset="0" style={{ stopColor: "var(--op-c1)", stopOpacity: 0.28 }} />
+          <stop offset="1" style={{ stopColor: "var(--op-c1)", stopOpacity: 0 }} />
         </linearGradient>
       </defs>
       <motion.path d={`${line} L80 40 L4 40 Z`} fill={`url(#${id}g)`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: delay + 0.6 }} />
-      <motion.path d={line} fill="none" stroke="var(--cb-c1)" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.3, ease: IN_OUT, delay }} />
-      <motion.circle cx={end[0]} cy={end[1]} r={3.2} fill="var(--cb-surface)" stroke="var(--cb-c1)" strokeWidth={2.2} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.5, ease: CALM, delay: delay + 1.15 }} />
+      <motion.path d={line} fill="none" stroke="var(--op-c1)" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.3, ease: IN_OUT, delay }} />
+      <motion.circle cx={end[0]} cy={end[1]} r={3.2} fill="var(--op-surface)" stroke="var(--op-c1)" strokeWidth={2.2} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.5, ease: CALM, delay: delay + 1.15 }} />
     </svg>
   );
 }
@@ -157,8 +157,8 @@ export function MiniRing({ share, delay = 0.45 }: { share: number; delay?: numbe
   return (
     <span className="relative size-[46px]">
       <svg viewBox="0 0 44 44" className="size-full -rotate-90">
-        <circle cx="22" cy="22" r="17" fill="none" strokeWidth={5} stroke="var(--cb-well)" />
-        <motion.circle cx="22" cy="22" r="17" fill="none" strokeWidth={5} stroke="var(--cb-c3)" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: share }} transition={{ duration: 1.4, ease: IN_OUT, delay }} />
+        <circle cx="22" cy="22" r="17" fill="none" strokeWidth={5} stroke="var(--op-well)" />
+        <motion.circle cx="22" cy="22" r="17" fill="none" strokeWidth={5} stroke="var(--op-c3)" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: share }} transition={{ duration: 1.4, ease: IN_OUT, delay }} />
       </svg>
       <b className="absolute inset-0 grid place-items-center text-[11px] font-semibold">
         <Count value={share * 100} format={(n) => `${Math.round(n)}%`} duration={1.4} delay={delay} />
@@ -174,7 +174,7 @@ export function Equaliser({ values, delay = 0.45 }: { values: number[]; delay?: 
         <span key={i} className="well relative w-[5px] overflow-hidden rounded-[3px]">
           <motion.span
             className="absolute inset-0 rounded-[3px]"
-            style={{ background: i === values.length - 1 ? "var(--cb-primary)" : "var(--cb-c2)" }}
+            style={{ background: i === values.length - 1 ? "var(--op-primary)" : "var(--op-c2)" }}
             initial={{ y: "100%" }}
             animate={{ y: `${fillY(v, 1)}%` }}
             transition={{ duration: 0.9, ease: EXPO, delay: delay + i * 0.04 }}
@@ -229,18 +229,18 @@ export function Gauge({ score, scoreD, label, of }: { score: number; scoreD: num
       <svg viewBox="0 0 240 136" className="block h-auto w-full overflow-visible" role="img" aria-label={`${label}: ${score}/100`}>
         <defs>
           <linearGradient id={`${id}g`} x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" style={{ stopColor: "var(--cb-c2)" }} />
-            <stop offset=".55" style={{ stopColor: "var(--cb-c1)" }} />
-            <stop offset="1" style={{ stopColor: "var(--cb-c4)" }} />
+            <stop offset="0" style={{ stopColor: "var(--op-c2)" }} />
+            <stop offset=".55" style={{ stopColor: "var(--op-c1)" }} />
+            <stop offset="1" style={{ stopColor: "var(--op-c4)" }} />
           </linearGradient>
         </defs>
         {TICK_LINES.map((tk, i) => (
-          <line key={i} {...tk} stroke="var(--cb-primary)" strokeWidth={2} strokeLinecap="round" style={{ opacity: i <= lit ? 0.85 : 0.14, transition: "opacity .25s" }} />
+          <line key={i} {...tk} stroke="var(--op-primary)" strokeWidth={2} strokeLinecap="round" style={{ opacity: i <= lit ? 0.85 : 0.14, transition: "opacity .25s" }} />
         ))}
-        <path d={GAUGE_ARC} fill="none" stroke="var(--cb-well)" strokeWidth={16} strokeLinecap="round" />
+        <path d={GAUGE_ARC} fill="none" stroke="var(--op-well)" strokeWidth={16} strokeLinecap="round" />
         <motion.path d={GAUGE_ARC} fill="none" stroke={`url(#${id}g)`} strokeWidth={16} strokeLinecap="round" style={{ pathLength: len }} />
-        <motion.circle r={10} cx={kx} cy={ky} fill="var(--cb-surface)" stroke="var(--cb-primary)" strokeWidth={3} />
-        <motion.circle r={4} cx={kx} cy={ky} fill="var(--cb-primary)" />
+        <motion.circle r={10} cx={kx} cy={ky} fill="var(--op-surface)" stroke="var(--op-primary)" strokeWidth={3} />
+        <motion.circle r={4} cx={kx} cy={ky} fill="var(--op-primary)" />
       </svg>
       <div className="absolute inset-x-0 bottom-0 grid justify-items-center gap-0.5">
         <p className="flex items-center gap-1.5">
@@ -354,7 +354,7 @@ export function RequestsChart({ daily }: { daily: DailyPoint[] }) {
           </div>
           {/* average line */}
           <motion.div
-            className="pointer-events-none absolute end-0 start-10 top-0 z-[2] h-0 border-t-[1.5px] border-dashed border-[var(--cb-c4)]"
+            className="pointer-events-none absolute end-0 start-10 top-0 z-[2] h-0 border-t-[1.5px] border-dashed border-[var(--op-c4)]"
             initial={{ opacity: 0, top: "100%" }}
             animate={{ opacity: 1, top: `${fillY(avg, max)}%` }}
             transition={{ duration: 1, ease: EXPO, delay: 1.3 }}
@@ -492,7 +492,7 @@ export function OverviewActions({ daily }: { daily: DailyPoint[] }) {
       <div className="flex gap-2 max-sm:w-full">
         <Link
           href="/orders?filter=open"
-          className="inline-flex h-10 items-center justify-center gap-[7px] rounded-full bg-glass-2 px-4 text-[13.5px] font-semibold shadow-[inset_0_0_0_1px_var(--cb-line-2)] transition-colors hover:bg-glass-3 max-sm:flex-1"
+          className="inline-flex h-10 items-center justify-center gap-[7px] rounded-full bg-glass-2 px-4 text-[13.5px] font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)] transition-colors hover:bg-glass-3 max-sm:flex-1"
         >
           <ClipboardText className="size-4" />
           {o.openOrdersBtn}
@@ -500,7 +500,7 @@ export function OverviewActions({ daily }: { daily: DailyPoint[] }) {
         <button
           type="button"
           onClick={doExport}
-          className="inline-flex h-10 items-center justify-center gap-[7px] rounded-full bg-pill px-4 text-[13.5px] font-semibold text-on-pill transition-colors hover:bg-[color-mix(in_srgb,var(--cb-pill)_84%,var(--cb-primary))] max-sm:flex-1"
+          className="inline-flex h-10 items-center justify-center gap-[7px] rounded-full bg-pill px-4 text-[13.5px] font-semibold text-on-pill transition-colors hover:bg-[color-mix(in_srgb,var(--op-pill)_84%,var(--op-primary))] max-sm:flex-1"
         >
           <DownloadSimple className="size-4" />
           {o.exportBtn}
@@ -513,7 +513,7 @@ export function OverviewActions({ daily }: { daily: DailyPoint[] }) {
 /** Mint "live" pill for the page head. */
 export function LivePill({ value, label }: { value: number; label: string }) {
   return (
-    <div className="inline-flex h-[34px] items-center gap-[7px] rounded-full bg-mint pe-[13px] ps-3 text-[13.5px] font-semibold text-[#14202a] [[data-palette=mono]:not([data-theme=dark])_&]:shadow-[inset_0_0_0_1px_var(--cb-line)] [[data-palette=mono][data-theme=dark]_&]:bg-glass-2 [[data-palette=mono][data-theme=dark]_&]:text-ink">
+    <div className="inline-flex h-[34px] items-center gap-[7px] rounded-full bg-mint pe-[13px] ps-3 text-[13.5px] font-semibold text-[#14202a] [[data-palette=mono]:not([data-theme=dark])_&]:shadow-[inset_0_0_0_1px_var(--op-line)] [[data-palette=mono][data-theme=dark]_&]:bg-glass-2 [[data-palette=mono][data-theme=dark]_&]:text-ink">
       <span className="ping relative size-[7px] rounded-full bg-current" aria-hidden="true" />
       <Count value={value} format={(n) => String(Math.round(n))} duration={0.9} />
       <span className="font-medium max-md:hidden">{label}</span>

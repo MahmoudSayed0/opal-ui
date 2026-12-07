@@ -7,12 +7,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-pill text-on-pill hover:bg-[color-mix(in_srgb,var(--cb-pill)_84%,var(--cb-primary))]",
+        default: "bg-pill text-on-pill hover:bg-[color-mix(in_srgb,var(--op-pill)_84%,var(--op-primary))]",
         outline:
-          "bg-glass-2 text-ink shadow-[inset_0_0_0_1px_var(--cb-line-2)] hover:bg-glass-3 aria-expanded:bg-glass-3",
+          "bg-glass-2 text-ink shadow-[inset_0_0_0_1px_var(--op-line-2)] hover:bg-glass-3 aria-expanded:bg-glass-3",
         secondary: "well text-ink hover:bg-glass-3",
         ghost: "text-muted-foreground hover:bg-well hover:text-ink aria-expanded:bg-well",
-        destructive: "bg-danger-soft text-danger hover:bg-[color-mix(in_srgb,var(--cb-down-soft)_70%,var(--cb-down))] hover:text-white",
+        destructive: "bg-danger-soft text-danger hover:bg-[color-mix(in_srgb,var(--op-down-soft)_70%,var(--op-down))] hover:text-white",
         link: "text-accent-foreground underline-offset-4 hover:underline",
       },
       size: {

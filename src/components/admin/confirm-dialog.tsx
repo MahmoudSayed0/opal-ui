@@ -75,7 +75,7 @@ export function ConfirmDialog({
               placeholder={options.reasonPlaceholder}
               aria-invalid={!!error}
               aria-describedby={error ? "confirm-reason-error" : undefined}
-              className="w-full resize-none rounded-[14px] border-0 bg-glass-2 px-3.5 py-2.5 text-[13.5px] shadow-[inset_0_0_0_1px_var(--cb-line-2)] outline-none transition-shadow placeholder:text-faint focus:shadow-[inset_0_0_0_1.5px_var(--cb-text)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--cb-down)]"
+              className="w-full resize-none rounded-[14px] border-0 bg-glass-2 px-3.5 py-2.5 text-[13.5px] shadow-[inset_0_0_0_1px_var(--op-line-2)] outline-none transition-shadow placeholder:text-faint focus:shadow-[inset_0_0_0_1.5px_var(--op-text)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--op-down)]"
             />
             {error && (
               <p id="confirm-reason-error" className="caption-2 text-danger">

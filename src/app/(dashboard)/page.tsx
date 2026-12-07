@@ -42,7 +42,7 @@ function AttentionRow({
   return (
     <Link
       href={href}
-      className="press group flex items-center gap-3 rounded-[16px] bg-glass-2 p-3 shadow-[inset_0_0_0_1px_var(--cb-line)] hover:bg-glass-3"
+      className="press group flex items-center gap-3 rounded-[16px] bg-glass-2 p-3 shadow-[inset_0_0_0_1px_var(--op-line)] hover:bg-glass-3"
     >
       <span
         className={cn(
@@ -145,7 +145,7 @@ export default async function OverviewPage() {
                               className="h-full rounded-full"
                               style={{
                                 width: `${Math.round(c.coverage * 100)}%`,
-                                background: isWeak ? "var(--cb-c5)" : "var(--cb-c1)",
+                                background: isWeak ? "var(--op-c5)" : "var(--op-c1)",
                               }}
                             />
                           </div>
@@ -210,7 +210,7 @@ export default async function OverviewPage() {
           action={
             <Link
               href="/orders"
-              className="inline-flex h-[34px] items-center gap-1.5 rounded-full bg-glass-2 px-[13px] text-[12.5px] font-semibold shadow-[inset_0_0_0_1px_var(--cb-line-2)] hover:bg-glass-3"
+              className="inline-flex h-[34px] items-center gap-1.5 rounded-full bg-glass-2 px-[13px] text-[12.5px] font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)] hover:bg-glass-3"
             >
               {o.allOrders}
               <ArrowLeft className="size-3.5 ltr:rotate-180" />

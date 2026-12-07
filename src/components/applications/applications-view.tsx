@@ -94,7 +94,7 @@ export function ApplicationsView() {
                     aria-current={active ? "true" : undefined}
                     className={cn(
                       "press flex w-full items-center gap-3 pane rise-in p-4 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                      active ? "bg-glass-3 shadow-[inset_0_0_0_1.5px_var(--cb-text)]" : "hover:bg-glass-3",
+                      active ? "bg-glass-3 shadow-[inset_0_0_0_1.5px_var(--op-text)]" : "hover:bg-glass-3",
                     )}
                   >
                     <PersonAvatar name={a.name} />
@@ -188,7 +188,7 @@ export function ApplicationsView() {
                           onClick={() => setMonths(m)}
                           className={cn(
                             "press h-8 rounded-full px-[13px] text-[12.5px] font-semibold",
-                            months === m ? "bg-pill text-on-pill" : "bg-glass-2 shadow-[inset_0_0_0_1px_var(--cb-line)] hover:bg-glass-3",
+                            months === m ? "bg-pill text-on-pill" : "bg-glass-2 shadow-[inset_0_0_0_1px_var(--op-line)] hover:bg-glass-3",
                           )}
                         >
                           {d.monthsOption(m)}

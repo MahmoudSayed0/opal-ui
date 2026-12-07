@@ -9,7 +9,7 @@ import { Logo } from "@/components/admin/logo";
 import { useI18n } from "@/lib/i18n/client";
 
 const inputClass =
-  "h-12 w-full rounded-[14px] border-0 bg-glass-2 px-4 text-[15px] shadow-[inset_0_0_0_1px_var(--cb-line-2)] outline-none transition-shadow placeholder:text-faint focus:shadow-[inset_0_0_0_1.5px_var(--cb-text)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--cb-down)]";
+  "h-12 w-full rounded-[14px] border-0 bg-glass-2 px-4 text-[15px] shadow-[inset_0_0_0_1px_var(--op-line-2)] outline-none transition-shadow placeholder:text-faint focus:shadow-[inset_0_0_0_1.5px_var(--op-text)] aria-invalid:shadow-[inset_0_0_0_1.5px_var(--op-down)]";
 
 export function LoginForm() {
   const { t } = useI18n();

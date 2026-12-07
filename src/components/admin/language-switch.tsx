@@ -25,7 +25,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
       aria-label={t.common.languageLabel}
       lang={locale === "ar" ? "en" : "ar"}
       className={cn(
-        "inline-flex h-10 items-center gap-2 rounded-full bg-glass-2 px-4 text-[13.5px] font-semibold shadow-[inset_0_0_0_1px_var(--cb-line-2)] transition-colors hover:bg-glass-3 disabled:opacity-60",
+        "inline-flex h-10 items-center gap-2 rounded-full bg-glass-2 px-4 text-[13.5px] font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)] transition-colors hover:bg-glass-3 disabled:opacity-60",
         className,
       )}
     >

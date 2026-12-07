@@ -171,7 +171,7 @@ export function Rating({
   }
   return (
     <span className="inline-flex items-center gap-1 caption-1">
-      <svg viewBox="0 0 24 24" aria-hidden className="size-4 fill-[var(--cb-c5)]">
+      <svg viewBox="0 0 24 24" aria-hidden className="size-4 fill-[var(--op-c5)]">
         <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" />
       </svg>
       <span className="num">{value.toFixed(1)}</span>

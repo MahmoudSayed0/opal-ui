@@ -78,7 +78,7 @@ const ar = {
     toDark: "التبديل للوضع الداكن",
     palette: "الألوان",
     paletteHint: "ألوان الحالات بتفضل بنفس معناها في كل الباليتات.",
-    paletteNames: { mono: "أبيض وأسود", pastel: "باستيل", ocean: "محيط", sage: "زيتوني", teal: "فيروزي" },
+    paletteNames: { opal: "أوبال", mono: "أبيض وأسود", pastel: "باستيل", ocean: "محيط", sage: "زيتوني", teal: "فيروزي" },
     notificationsTitle: "الإشعارات",
     markRead: "تعليم الكل كمقروء",
     notices: [
@@ -437,7 +437,7 @@ const en: Dictionary = {
     toDark: "Switch to dark theme",
     palette: "Colour",
     paletteHint: "Status colours keep their meaning in every palette.",
-    paletteNames: { mono: "Mono", pastel: "Pastel", ocean: "Ocean", sage: "Sage", teal: "Teal" },
+    paletteNames: { opal: "Opal", mono: "Mono", pastel: "Pastel", ocean: "Ocean", sage: "Sage", teal: "Teal" },
     notificationsTitle: "Notifications",
     markRead: "Mark all read",
     notices: [

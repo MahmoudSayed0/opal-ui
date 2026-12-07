@@ -192,8 +192,8 @@ export function OrderDetail({
                         <li
                           key={f.id}
                           className={cn(
-                            "flex flex-col gap-3 rounded-[16px] bg-glass-2 p-4 shadow-[inset_0_0_0_1px_var(--cb-line)]",
-                            f.status === "accepted" && "bg-success-soft shadow-[inset_0_0_0_1.5px_var(--cb-up)]",
+                            "flex flex-col gap-3 rounded-[16px] bg-glass-2 p-4 shadow-[inset_0_0_0_1px_var(--op-line)]",
+                            f.status === "accepted" && "bg-success-soft shadow-[inset_0_0_0_1.5px_var(--op-up)]",
                             (f.status === "withdrawn" || f.status === "declined") && "opacity-70",
                           )}
                         >
@@ -264,7 +264,7 @@ export function OrderDetail({
               </section>
 
               {live && (
-                <div className="flex flex-col gap-2 rounded-[16px] bg-glass-2 p-4 shadow-[inset_0_0_0_1px_var(--cb-line)]">
+                <div className="flex flex-col gap-2 rounded-[16px] bg-glass-2 p-4 shadow-[inset_0_0_0_1px_var(--op-line)]">
                   <p className="title-4 text-ink">{d.adminActions}</p>
                   <p className="caption-2 text-muted-foreground">{d.adminActionsHint}</p>
                   <div>

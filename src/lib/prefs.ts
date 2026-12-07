@@ -1,14 +1,15 @@
 // Appearance preferences shared by server and client.
-export const palettes = ["mono", "pastel", "ocean", "sage", "teal"] as const;
+export const palettes = ["opal", "mono", "pastel", "ocean", "sage", "teal"] as const;
 export type Palette = (typeof palettes)[number];
 export type Theme = "light" | "dark";
 
 export const THEME_COOKIE = "opal-theme";
 export const PALETTE_COOKIE = "opal-palette";
-export const DEFAULT_PALETTE: Palette = "mono";
+export const DEFAULT_PALETTE: Palette = "opal";
 
 /** Four tile colours per palette, for the picker swatches. */
 export const paletteSwatches: Record<Palette, string[]> = {
+  opal: ["#1d1b2e", "#a99ff8", "#7fe0d6", "#ffb3cc"],
   mono: ["#121212", "#ffffff", "#e2e2de", "#a6a6a1"],
   pastel: ["#a9d2f1", "#a7e1ca", "#f1e08f", "#f6b4a3"],
   ocean: ["#173f5f", "#9fcbef", "#9fdce0", "#8fc6d6"],

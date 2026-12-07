@@ -5,7 +5,7 @@ import type { Palette, Theme } from "./prefs";
 
 const AppearanceContext = createContext<{ theme: Theme; palette: Palette }>({
   theme: "light",
-  palette: "mono",
+  palette: "opal",
 });
 
 export function AppearanceProvider({

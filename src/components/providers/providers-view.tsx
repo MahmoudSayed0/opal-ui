@@ -293,7 +293,7 @@ export function ProvidersView({ initialFilter }: { initialFilter: ProviderFilter
                 </div>
               </section>
 
-              <section className="flex flex-col gap-4 rounded-[16px] bg-glass-2 p-4 shadow-[inset_0_0_0_1px_var(--cb-line)]">
+              <section className="flex flex-col gap-4 rounded-[16px] bg-glass-2 p-4 shadow-[inset_0_0_0_1px_var(--op-line)]">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="title-3 text-ink">{d.subscription}</h3>
                   {subCell(selected)}
