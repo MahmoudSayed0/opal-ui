@@ -618,7 +618,7 @@
   left: -18vmax;
   top: -24vmax;
   background: radial-gradient(closest-side, var(--op-mesh-a), transparent);
-  animation: mz-drift-a 26s ease-in-out infinite alternate;
+  animation: op-drift-a 26s ease-in-out infinite alternate;
 }
 .mesh i:nth-child(2) {
   width: 70vmax;
@@ -626,7 +626,7 @@
   right: -24vmax;
   bottom: -30vmax;
   background: radial-gradient(closest-side, var(--op-mesh-b), transparent);
-  animation: mz-drift-b 32s ease-in-out infinite alternate;
+  animation: op-drift-b 32s ease-in-out infinite alternate;
 }
 .mesh i:nth-child(3) {
   width: 46vmax;
@@ -634,11 +634,11 @@
   right: 8vmax;
   top: -16vmax;
   background: radial-gradient(closest-side, var(--op-mesh-c), transparent);
-  animation: mz-drift-c 22s ease-in-out infinite alternate;
+  animation: op-drift-c 22s ease-in-out infinite alternate;
 }
-@keyframes mz-drift-a { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.08); } }
-@keyframes mz-drift-b { to { transform: translate3d(-7vmax, -5vmax, 0) scale(1.1); } }
-@keyframes mz-drift-c { to { transform: translate3d(-6vmax, 7vmax, 0) scale(0.92); } }
+@keyframes op-drift-a { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.08); } }
+@keyframes op-drift-b { to { transform: translate3d(-7vmax, -5vmax, 0) scale(1.1); } }
+@keyframes op-drift-c { to { transform: translate3d(-6vmax, 7vmax, 0) scale(0.92); } }
 
 .ping::after {
   content: "";
@@ -647,9 +647,9 @@
   border-radius: 50%;
   border: 1.5px solid currentColor;
   opacity: 0;
-  animation: mz-ping 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  animation: op-ping 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
 }
-@keyframes mz-ping {
+@keyframes op-ping {
   0% { transform: scale(0.4); opacity: 0.9; }
   80%, 100% { transform: scale(1.5); opacity: 0; }
 }

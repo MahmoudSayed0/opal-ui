@@ -11,7 +11,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/lang/[locale
   // Only allow same site relative paths.
   const target = next.startsWith("/") && !next.startsWith("//") ? next : "/";
   const response = NextResponse.redirect(new URL(target, request.url));
-  response.cookies.set("opal-locale", locale === "en" ? "en" : "ar", {
+  response.cookies.set("opal-locale", locale === "ar" ? "ar" : "en", {
     path: "/",
     maxAge: 60 * 60 * 24 * 365,
     sameSite: "lax",

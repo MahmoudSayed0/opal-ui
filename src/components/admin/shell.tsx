@@ -48,7 +48,7 @@ import { CALM, EXPO, IN_OUT } from "./motion";
 import { laterNav, mainNav, type NavItem } from "./nav";
 
 const isActive = (pathname: string, href: string) =>
-  href === "/" ? pathname === "/" : pathname.startsWith(href);
+  href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(href);
 
 /* ------------------------------------------------------------------ pill tabs */
 /**
@@ -529,7 +529,7 @@ function Topbar() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: EXPO }}
     >
-      <Link href="/" className="inline-flex min-w-0 items-center gap-2.5 rounded-[14px]" aria-label={t.meta.brand}>
+      <Link href="/dashboard" className="inline-flex min-w-0 items-center gap-2.5 rounded-[14px]" aria-label={t.meta.brand}>
         <span className="grid size-10 flex-none place-items-center rounded-[13px] bg-pill text-on-pill">
           <Logo className="size-5" />
         </span>

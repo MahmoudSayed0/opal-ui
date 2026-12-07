@@ -23,12 +23,12 @@ export function DocsNav({ groups, items }: { groups: string[]; items: { slug: st
     <nav aria-label="Docs" className="grid gap-5 pt-2">
       <div className="grid gap-0.5">
         <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-faint">Getting started</p>
-        {link("/docs", "Introduction")}
+        {link("/components", "Installation")}
       </div>
       {groups.map((g) => (
         <div key={g} className="grid gap-0.5">
           <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-faint">{g}</p>
-          {items.filter((i) => i.group === g).map((i) => link(`/docs/${i.slug}`, i.title))}
+          {items.filter((i) => i.group === g).map((i) => link(`/components/${i.slug}`, i.title))}
         </div>
       ))}
     </nav>

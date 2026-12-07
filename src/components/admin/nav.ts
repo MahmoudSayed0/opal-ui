@@ -31,7 +31,7 @@ const needsAttention = orders.filter(
 ).length;
 
 export const mainNav: NavItem[] = [
-  { href: "/", label: "overview", icon: SquaresFour },
+  { href: "/dashboard", label: "overview", icon: SquaresFour },
   { href: "/orders", label: "orders", icon: ClipboardText, badge: needsAttention },
   { href: "/applications", label: "applications", icon: UserPlus, badge: pendingApplications },
   { href: "/providers", label: "providers", icon: Wrench },

@@ -1,39 +1,117 @@
+<div align="center">
+
+<img src="brand/opal-logo.svg" width="96" height="96" alt="Opal UI logo" />
+
 # Opal UI
 
-Dashboard and CRM components for React, built on Next.js, Tailwind and shadcn/ui.
-Glass panes, colored KPI tiles, switchable palettes, light and dark, and full
-Arabic (RTL) and English (LTR) support out of the box.
+**Dashboard components that feel alive.**<br/>
+Glass panes, coloured KPI tiles and pill navigation for CRM and admin apps.<br/>
+Copy any piece into your React project with one command and make it yours.
 
-> Status: early. This repo holds the reference app the components are being
-> extracted from. See [ROADMAP.md](ROADMAP.md).
+[![MIT license](https://img.shields.io/badge/license-MIT-a99ff8?style=flat-square)](LICENSE)
+[![shadcn registry](https://img.shields.io/badge/shadcn-registry-7fe0d6?style=flat-square)](#install)
+[![React 19](https://img.shields.io/badge/React-19-ffb3cc?style=flat-square)](https://react.dev)
+[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-8fd9ff?style=flat-square)](https://tailwindcss.com)
 
-## Run it
+<img src="brand/screenshots/landing.jpg" alt="Opal UI landing page with live KPI tiles, pill navigation and status labels" width="100%" />
+
+</div>
+
+## Why Opal
+
+- **Copy, not install.** Each component lands in your project as a file you own. No package to fight.
+- **Six palettes, light and dark.** Swap the whole look with one attribute. Every colour is a token.
+- **Right to left ready.** Built and tested in Arabic and English, so layouts flip correctly.
+- **Motion that settles.** Counters, sliding pills and drawn charts, all respecting reduced motion.
+
+## Install
+
+Opal is a [shadcn](https://ui.shadcn.com) registry, so it works in any React project with Tailwind CSS 4.
+
+**1. Set up shadcn** (skip if you already use it)
 
 ```bash
-npm install
-npm run dev -- -p 3002
+npx shadcn@latest init
 ```
 
-Open http://localhost:3002. Use the dock to switch palette, light/dark and language.
-A link can also set them: `/lang/en?next=/&palette=pastel&theme=dark`.
+**2. Add the Opal theme** and import it after Tailwind
 
-## Make your own palette
+```bash
+npx shadcn@latest add https://raw.githubusercontent.com/MahmoudSayed0/opal-ui/main/public/r/opal-theme.json
+```
 
-Every color comes from CSS variables in `src/app/globals.css`. Each palette is one
-block like `[data-palette="ocean"] { ... }` plus a dark version. Copy a block,
-rename it, change the colors, and add the name to `palettes` in `src/lib/prefs.ts`.
+```css
+/* app/globals.css */
+@import "tailwindcss";
+@import "../styles/opal.css";
+```
 
-## Structure
+```tsx
+// app/layout.tsx: choose a palette and a theme
+<html lang="en" data-palette="opal" data-theme="light">
+```
 
-| Path | What it is |
-|---|---|
-| `src/app/globals.css` | Tokens, palettes, glass and tile utilities |
-| `src/components/admin` | Shell, dock, nav pills, segmented control, primitives, motion |
-| `src/components/overview` | KPI tiles, mini charts, gauge, bar chart |
-| `src/components/ui` | shadcn/ui base components, restyled |
-| `src/lib/i18n` | Arabic and English dictionaries, server and client helpers |
-| `src/lib/mock-data.ts` | Demo data (a home services marketplace) |
+**3. Add components**
+
+```bash
+npx shadcn@latest add https://raw.githubusercontent.com/MahmoudSayed0/opal-ui/main/public/r/kpi-tile.json
+```
+
+## Components
+
+| Component | What it does |
+| --- | --- |
+| `kpi-tile` | Coloured card for one number: counts up, shows the change and a mini chart (bars, sparkline, ring, equaliser) |
+| `status-pill` | Tinted status labels with a dot or an icon, for badges and table cells |
+| `nav-pills` | Pill navigation whose highlight stretches toward the new item, then settles |
+| `segmented-control` | Equal width tabs with a sliding highlight, counts and arrow keys |
+| `theme-toggle` | Light and dark switch where the new theme grows out of the button as a circle |
+| `empty-state` | Icon, one line, a hint and an optional action for empty lists |
+| `confirm-dialog` | One dialog for every confirmation, with an optional required reason |
+| `count-up` | A number that counts up to its value |
+| `opal-theme` | Tokens, palettes and the glass, tile and well styles |
+
+Replace `kpi-tile` in the install command with any name above. Every component has a live preview and its full source on the components site (run it locally, then open `/components`).
+
+<img src="brand/screenshots/components.jpg" alt="Component page with a live preview, install command and source code" width="100%" />
+
+## Theme tokens
+
+Every colour is a CSS variable on `<html>`. Two attributes pick the set: `data-palette` (`opal`, `mono`, `pastel`, `ocean`, `sage`, `teal`) and `data-theme` (`light`, `dark`). To make your own palette, copy one `[data-palette]` block in `opal.css` and change the values.
+
+| Token | Used for |
+| --- | --- |
+| `--op-bg` | Page background |
+| `--op-text` | Main text |
+| `--op-primary` | Brand colour: highlights, active states |
+| `--op-primary-soft` | Tinted backgrounds for brand badges |
+| `--op-pill` / `--op-on-pill` | The dark navigation pill and its text |
+| `--op-dock` | Side dock and dark panels |
+| `--op-sky` `--op-mint` `--op-lemon` `--op-coral` | KPI tile colours |
+| `--op-c1` … `--op-c5` | Chart series |
+| `--op-up` / `--op-down` / `--op-warn` | Success, danger and warning |
+
+## Example dashboard
+
+The repo includes a full admin dashboard built with these components: overview, orders, join requests, providers and an audit log, in English and Arabic.
+
+<img src="brand/screenshots/dashboard.jpg" alt="Example admin dashboard built with Opal UI" width="100%" />
+
+## Run locally
+
+```bash
+git clone https://github.com/MahmoudSayed0/opal-ui.git
+cd opal-ui
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000> for the landing page, `/components` for the docs and `/dashboard` for the example.
+
+## Roadmap
+
+CRM blocks are next: deals pipeline, contacts, activity timeline, notes and tasks, inbox, calendar and more. See [ROADMAP.md](ROADMAP.md).
 
 ## License
 
-MIT (to be added before the first public release). See [CREDITS.md](CREDITS.md).
+[MIT](LICENSE). Free for personal and commercial projects. Built on the open source projects listed in [CREDITS.md](CREDITS.md).

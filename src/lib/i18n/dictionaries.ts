@@ -83,7 +83,7 @@ const ar = {
     markRead: "تعليم الكل كمقروء",
     notices: [
       "طلب انضمام جديد من محمود الشناوي",
-      "العميل طلب إلغاء الطلب MZ-48546",
+      "العميل طلب إلغاء الطلب OP-48546",
       "طلب كهرباء في سموحة من غير عروض من 11 دقيقة",
       "اشتراك 4 فنيين بيخلص خلال 5 أيام",
     ],
@@ -442,7 +442,7 @@ const en: Dictionary = {
     markRead: "Mark all read",
     notices: [
       "New application from \u2068محمود الشناوي\u2069",
-      "Customer asked to cancel MZ-48546",
+      "Customer asked to cancel OP-48546",
       "Electrical request in Smouha has no offers after 11 min",
       "4 provider subscriptions end within 5 days",
     ],

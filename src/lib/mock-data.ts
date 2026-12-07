@@ -362,7 +362,7 @@ export const orders: Order[] = STATUS_PLAN.map((status, i) => {
 
   return {
     id: uid("ord", i + 1),
-    code: `MZ-${(48213 + i * 37).toString()}`,
+    code: `OP-${(48213 + i * 37).toString()}`,
     customerName: pick(customerNames),
     customerPhone: `+2011${int(10000000, 99999999)}`,
     categoryId,
@@ -409,7 +409,7 @@ export const audit: AuditEntry[] = [
     at: minutesAgo(4 * 60 + 18),
     actor: "مدير النظام",
     action: "cancellation.resolved",
-    target: orders[20]?.code ?? "MZ-48900",
+    target: orders[20]?.code ?? "OP-48900",
     detail: "الموافقة على طلب الإلغاء من العميل",
   },
   {

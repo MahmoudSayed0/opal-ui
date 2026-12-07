@@ -3,7 +3,7 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { docs, REGISTRY_URL } from "@/lib/docs/components";
 import { CodeBlock } from "./code-block";
 
-export const metadata = { title: "Introduction" };
+export const metadata = { title: "Components" };
 
 export default function DocsHome() {
   return (
@@ -48,7 +48,7 @@ export default function DocsHome() {
         <ul className="grid gap-3 sm:grid-cols-2">
           {docs.map((d) => (
             <li key={d.slug}>
-              <Link href={`/docs/${d.slug}`} className="pane group grid h-full gap-1.5 p-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5">
+              <Link href={`/components/${d.slug}`} className="pane group grid h-full gap-1.5 p-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5">
                 <span className="flex items-center justify-between font-semibold">
                   {d.title}
                   <ArrowRight className="size-4 text-faint transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180" />

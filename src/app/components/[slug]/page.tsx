@@ -31,13 +31,13 @@ export function generateStaticParams() {
   return docs.map((d) => ({ slug: d.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/docs/[slug]">) {
+export async function generateMetadata({ params }: PageProps<"/components/[slug]">) {
   const { slug } = await params;
   const d = docs.find((x) => x.slug === slug);
   return d ? { title: d.title, description: d.description } : {};
 }
 
-export default async function ComponentPage({ params }: PageProps<"/docs/[slug]">) {
+export default async function ComponentPage({ params }: PageProps<"/components/[slug]">) {
   const { slug } = await params;
   const d = docs.find((x) => x.slug === slug);
   const src = d ? await loadSource(slug) : null;
