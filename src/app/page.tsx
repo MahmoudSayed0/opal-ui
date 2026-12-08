@@ -68,7 +68,7 @@ export default function Landing() {
         <section className="relative isolate -mt-[68px] flex min-h-[min(100svh,1000px)] flex-col overflow-hidden pt-[68px]">
           <HeroLogo />
           <div className="relative mx-auto flex w-full max-w-[90rem] flex-1 flex-col px-4 pt-10 sm:px-6">
-            <Reveal className="grid grid-cols-2 gap-y-4 border-t border-[var(--op-line-2)] sm:grid-cols-4">
+            <Reveal now className="grid grid-cols-2 gap-y-4 border-t border-[var(--op-line-2)] sm:grid-cols-4">
               {meta.map(([a, b]) => (
                 <div key={a} className="grid gap-0.5 pt-3 text-xs uppercase tracking-[0.14em]">
                   <span className="font-semibold">{a}</span>
@@ -77,18 +77,18 @@ export default function Landing() {
               ))}
             </Reveal>
             <div className="mt-12 grid justify-items-center gap-3 text-center sm:mt-16">
-              <Reveal delay={0.15}>
-                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground sm:text-base">Dashboard components that feel</p>
+              <Reveal now delay={0.15}>
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground sm:text-base">Dashboard components, polished like</p>
               </Reveal>
-              <RiseText text="alive." delay={0.25} className="text-[clamp(5.5rem,19vw,17rem)] font-semibold leading-[0.8] tracking-[-0.07em]" />
+              <RiseText text="opal." delay={0.25} className="text-[clamp(5.5rem,19vw,17rem)] font-semibold leading-[0.8] tracking-[-0.07em]" />
             </div>
             <div className="mt-auto grid gap-6 pb-8 pt-10 max-lg:pb-[min(46vw,360px)] lg:grid-cols-12 lg:items-end lg:pb-12">
-              <Reveal delay={0.55} className="lg:col-span-3">
+              <Reveal now delay={0.55} className="lg:col-span-3">
                 <p className="max-w-[340px] text-muted-foreground text-pretty max-lg:mx-auto max-lg:text-center">
                   KPI tiles, charts, a pipeline board, notifications and whole templates, made of glass and soft motion.
                 </p>
               </Reveal>
-              <Reveal delay={0.65} className="grid min-w-0 justify-items-end gap-3 max-lg:justify-items-center lg:col-span-4 lg:col-start-9">
+              <Reveal now delay={0.65} className="grid min-w-0 justify-items-end gap-3 max-lg:justify-items-center lg:col-span-4 lg:col-start-9">
                 <div className="flex flex-wrap justify-center gap-3">
                   <Link href="/components" className="inline-flex h-11 items-center gap-2 rounded-full bg-pill px-5 text-base font-semibold text-on-pill transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98]">
                     Browse components

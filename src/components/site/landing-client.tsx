@@ -59,13 +59,13 @@ function Land({ i, className, children }: { i: number; className?: string; child
 }
 
 /** Rises into view once, when the block scrolls into the viewport. */
-export function Reveal({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+export function Reveal({ children, className, delay = 0, now = false }: { children: React.ReactNode; className?: string; delay?: number; /** Animate on load instead of on scroll (for the first screen). */ now?: boolean }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      {...(now ? { animate: { opacity: 1, y: 0 } } : { whileInView: { opacity: 1, y: 0 } })}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.7, ease: CALM, delay }}
     >
