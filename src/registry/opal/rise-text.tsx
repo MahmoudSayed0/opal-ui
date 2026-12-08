@@ -17,12 +17,15 @@ export function RiseText({
   by = "letter",
   delay = 0,
   className,
+  letterClassName,
 }: {
   text: string;
   as?: ElementType;
   by?: "letter" | "word";
   delay?: number;
   className?: string;
+  /** Classes for every letter (or word), e.g. a gradient fill. */
+  letterClassName?: string;
 }) {
   const reduce = useReducedMotion();
   const words = text.split(" ");
@@ -38,7 +41,7 @@ export function RiseText({
               return (
                 <motion.span
                   key={ci}
-                  className="inline-block"
+                  className={cn("inline-block", letterClassName)}
                   initial={reduce ? { opacity: 0 } : { y: "110%" }}
                   animate={reduce ? { opacity: 1 } : { y: 0 }}
                   transition={{ duration: reduce ? 0.3 : 0.8, ease: EXPO, delay: reduce ? 0 : d }}

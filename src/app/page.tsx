@@ -64,10 +64,10 @@ export default function Landing() {
       <SmoothScroll />
       <SiteHeader />
       <main id="main" className="flex-1">
-        {/* Hero: Swiss grid, one oversized word, the opal ring cut in half by the fold */}
+        {/* Hero: asymmetric Swiss grid. Word flush left, the opal ring floating at the right edge. */}
         <section className="relative isolate -mt-[68px] flex min-h-[min(100svh,1000px)] flex-col overflow-hidden pt-[68px]">
           <HeroLogo />
-          <div className="relative mx-auto flex w-full max-w-[90rem] flex-1 flex-col px-4 pt-10 sm:px-6">
+          <div className="relative mx-auto flex w-full max-w-[90rem] flex-1 flex-col px-4 pb-12 pt-10 sm:px-6">
             <Reveal now className="grid grid-cols-2 gap-y-4 border-t border-[var(--op-line-2)] sm:grid-cols-4">
               {meta.map(([a, b]) => (
                 <div key={a} className="grid gap-0.5 pt-3 text-xs uppercase tracking-[0.14em]">
@@ -76,34 +76,43 @@ export default function Landing() {
                 </div>
               ))}
             </Reveal>
-            <div className="mt-12 grid justify-items-center gap-3 text-center sm:mt-16">
+            <div className="mt-auto grid gap-4 pt-[min(52vw,300px)] lg:pt-24">
               <Reveal now delay={0.15}>
-                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground sm:text-base">Dashboard components, polished like</p>
-              </Reveal>
-              <RiseText text="opal." delay={0.25} className="text-[clamp(5.5rem,19vw,17rem)] font-semibold leading-[0.8] tracking-[-0.07em]" />
-            </div>
-            <div className="mt-auto grid gap-6 pb-8 pt-10 max-lg:pb-[min(46vw,360px)] lg:grid-cols-12 lg:items-end lg:pb-12">
-              <Reveal now delay={0.55} className="lg:col-span-3">
-                <p className="max-w-[340px] text-muted-foreground text-pretty max-lg:mx-auto max-lg:text-center">
-                  KPI tiles, charts, a pipeline board, notifications and whole templates, made of glass and soft motion.
+                <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <span className="h-px w-10 bg-[var(--op-line-2)]" aria-hidden />
+                  Dashboard components, softly
                 </p>
               </Reveal>
-              <Reveal now delay={0.65} className="grid min-w-0 justify-items-end gap-3 max-lg:justify-items-center lg:col-span-4 lg:col-start-9">
-                <div className="flex flex-wrap justify-center gap-3">
-                  <Link href="/components" className="inline-flex h-11 items-center gap-2 rounded-full bg-pill px-5 text-base font-semibold text-on-pill transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98]">
-                    Browse components
-                    <ArrowRight className="size-4" />
-                  </Link>
-                  <Link href="/templates" className="inline-flex h-11 items-center gap-2 rounded-full bg-glass-2 px-5 text-base font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)] backdrop-blur-md transition-colors duration-300 hover:bg-glass-3">
-                    Templates
-                  </Link>
-                </div>
-                <div className="flex w-full min-w-0 max-w-[420px] items-center gap-2 rounded-full bg-[#16151f] py-1.5 pe-1.5 ps-4 text-[#e8e6f3]">
-                  <span className="text-white/40">$</span>
-                  <code className="min-w-0 flex-1 truncate font-mono text-[13px]">{install}</code>
-                  <CopyButton text={install} className="text-white/60 hover:bg-white/10 hover:text-white" />
-                </div>
-              </Reveal>
+              <RiseText text="iridescent." delay={0.25} letterClassName="op-iridescent" className="-ms-[0.04em] text-[clamp(3.6rem,15vw,13.5rem)] font-semibold leading-[0.9] tracking-[-0.065em]" />
+              <div className="mt-6 grid gap-6 border-t border-[var(--op-line-2)] pt-6 lg:grid-cols-12 lg:items-start">
+                <Reveal now delay={0.55} className="lg:col-span-4">
+                  <p className="max-w-[380px] text-muted-foreground text-pretty">
+                    KPI tiles, charts, a pipeline board, notifications and whole templates, made of glass and soft motion. Copy any piece into your React project with one command.
+                  </p>
+                </Reveal>
+                <Reveal now delay={0.65} className="grid min-w-0 gap-3 lg:col-span-5 lg:col-start-6">
+                  <div className="flex flex-wrap gap-3">
+                    <Link href="/components" className="inline-flex h-11 items-center gap-2 rounded-full bg-pill px-5 text-base font-semibold text-on-pill transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98]">
+                      Browse components
+                      <ArrowRight className="size-4" />
+                    </Link>
+                    <Link href="/templates" className="inline-flex h-11 items-center gap-2 rounded-full bg-glass-2 px-5 text-base font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)] backdrop-blur-md transition-colors duration-300 hover:bg-glass-3">
+                      Templates
+                    </Link>
+                  </div>
+                  <div className="flex w-full min-w-0 max-w-[460px] items-center gap-2 rounded-full bg-[#16151f] py-1.5 pe-1.5 ps-4 text-[#e8e6f3]">
+                    <span className="text-white/40">$</span>
+                    <code className="min-w-0 flex-1 truncate font-mono text-[13px]">{install}</code>
+                    <CopyButton text={install} className="text-white/60 hover:bg-white/10 hover:text-white" />
+                  </div>
+                </Reveal>
+                <Reveal now delay={0.75} className="hidden lg:col-span-2 lg:col-start-11 lg:block">
+                  <p className="text-end text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                    Scroll
+                    <span className="mt-2 block text-ink">↓</span>
+                  </p>
+                </Reveal>
+              </div>
             </div>
           </div>
         </section>

@@ -804,3 +804,35 @@
   .op-logo-spin,
   .op-logo-counter { animation: none; }
 }
+
+/*
+ * Iridescent text: opal colours drift across the letters like light on a
+ * stone. The gradient is pinned to the viewport, so letters animated one by
+ * one still share one continuous sheen.
+ */
+.op-iridescent {
+  --iri-a: #5b4fd6;
+  --iri-b: #2fa894;
+  --iri-c: #d9558c;
+  --iri-d: #3b8fdc;
+  background-image: linear-gradient(100deg, var(--op-text) 0%, var(--iri-a) 18%, var(--iri-b) 34%, var(--op-text) 50%, var(--iri-c) 66%, var(--iri-d) 82%, var(--op-text) 100%);
+  background-size: 200vw 100%;
+  background-attachment: fixed;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: op-iri-drift 14s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+:root[data-theme="dark"] .op-iridescent {
+  --iri-a: #b9adff;
+  --iri-b: #8fe8d8;
+  --iri-c: #ffb0cf;
+  --iri-d: #9fd2ff;
+}
+@keyframes op-iri-drift {
+  from { background-position: 0% 0; }
+  to { background-position: 100vw 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-iridescent { animation: none; }
+}
