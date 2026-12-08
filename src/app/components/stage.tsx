@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ArrowCounterClockwise } from "@phosphor-icons/react";
-import { cn } from "@/lib/utils";
+import { ArrowCounterClockwise, Code, Eye } from "@phosphor-icons/react";
+import { NavPills } from "@/registry/opal/nav-pills";
 import { CodeBlock } from "./code-block";
 
 /** One component's showcase: a calm panel with the live preview, or its source. */
@@ -11,22 +11,16 @@ export function Stage({ children, files }: { children: ReactNode; files: { name:
   const [run, setRun] = useState(0);
   return (
     <div className="grid gap-3">
-      <div role="tablist" aria-label="View" className="flex items-center gap-5 text-sm font-semibold">
-        {(["preview", "code"] as const).map((id) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={tab === id}
-            onClick={() => setTab(id)}
-            className={cn(
-              "rounded-md py-1 capitalize outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[var(--op-primary)]",
-              tab === id ? "text-ink" : "text-faint hover:text-muted-foreground",
-            )}
-          >
-            {id}
-          </button>
-        ))}
+      <div className="flex items-center justify-between gap-3">
+        <NavPills
+          label="View"
+          value={tab}
+          onSelect={(v) => setTab(v as "preview" | "code")}
+          items={[
+            { value: "preview", label: <><Eye className="size-4" weight="bold" />Preview</> },
+            { value: "code", label: <><Code className="size-4" weight="bold" />Code</> },
+          ]}
+        />
       </div>
       {tab === "preview" ? (
         <div className="relative rounded-[24px] bg-glass-2 shadow-[inset_0_0_0_1px_var(--op-line-2)]">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { Bug, Lightbulb, PencilSimple } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,7 @@ export function OnThisPage({
   editUrl: string;
 }) {
   const [active, setActive] = useState(sections[0]?.id);
+  const reduce = useReducedMotion();
   useEffect(() => {
     const els = sections.map((s) => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
     const io = new IntersectionObserver(
@@ -39,10 +41,12 @@ export function OnThisPage({
           {sections.map((s) => (
             <li key={s.id} className="relative">
               {active === s.id && (
-                <span
+                <motion.span
+                  layoutId="toc-line"
                   aria-hidden
                   className="absolute -start-[17px] inset-y-0.5 w-[2px] rounded-full"
                   style={{ background: "linear-gradient(180deg, var(--op-sky), var(--op-mint), var(--op-coral))" }}
+                  transition={reduce ? { duration: 0 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 />
               )}
               <a
