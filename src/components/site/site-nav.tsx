@@ -2,23 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House } from "@phosphor-icons/react";
-import { NavPills } from "@/registry/opal/nav-pills";
+import { cn } from "@/lib/utils";
 
-/** The site's main links as Opal nav pills; the pill follows the current section. */
+const links = [
+  { href: "/components", label: "Components" },
+  { href: "/templates", label: "Templates" },
+];
+
+/** The site's main links: plain text, the current section in full colour. */
 export function SiteNav() {
   const path = usePathname();
-  const value = path.startsWith("/components") ? "components" : path.startsWith("/templates") ? "templates" : path === "/" ? "home" : null;
   return (
-    <NavPills
-      label="Site"
-      value={value}
-      linkAs={Link}
-      items={[
-        { value: "home", label: <><House className="size-4 sm:hidden" weight="bold" /><span className="max-sm:sr-only">Home</span></>, href: "/" },
-        { value: "components", label: "Components", href: "/components" },
-        { value: "templates", label: "Templates", href: "/templates" },
-      ]}
-    />
+    <nav aria-label="Site" className="flex items-center gap-1">
+      {links.map((l) => {
+        const on = path.startsWith(l.href);
+        return (
+          <Link
+            key={l.href}
+            href={l.href}
+            aria-current={on ? "page" : undefined}
+            className={cn("rounded-full px-3 py-2 text-sm font-semibold transition-colors duration-300", on ? "text-ink" : "text-muted-foreground hover:text-ink")}
+          >
+            {l.label}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }
