@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, ArrowsLeftRight, Copy, GithubLogo, Palette } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ArrowUpRight, CaretDown, GithubLogo } from "@phosphor-icons/react/dist/ssr";
 import { OpalMark } from "@/components/admin/logo";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
-import { LiveDashboard, Reveal, TaglineReveal } from "@/components/site/landing-client";
+import { Bento, HeroLogo, PalettePicker, Reveal, TaglineReveal } from "@/components/site/landing-client";
+import { CodeBlock } from "@/app/components/code-block";
 import { CopyButton } from "@/app/components/copy-button";
 import { docs, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
+import { palettes } from "@/lib/prefs";
 import { templates } from "@/lib/templates";
 import { RiseText } from "@/registry/opal/rise-text";
 
@@ -15,78 +17,156 @@ export const metadata = {
   description: "Open source React components for CRM and admin dashboards: KPI tiles, charts, a pipeline board, notifications and full templates. Copy them in with the shadcn CLI.",
 };
 
-const reasons = [
-  { icon: Copy, title: "Yours to change", text: "Each component is copied into your project as a file. No package, no lock in." },
-  { icon: Palette, title: "Six palettes", text: "Light and dark, and every colour is a token you can edit." },
-  { icon: ArrowsLeftRight, title: "Right to left", text: "Built in Arabic and English, so layouts flip correctly." },
-];
-
 const install = `npx shadcn@latest add ${REGISTRY_URL}/kpi-tile.json`;
 
+const steps = [
+  { title: "Set up shadcn", text: "Any React project with Tailwind CSS 4.", code: "npx shadcn@latest init" },
+  { title: "Add the Opal theme", text: "Tokens, palettes, light and dark.", code: `npx shadcn@latest add ${REGISTRY_URL}/opal-theme.json` },
+  { title: "Add a component", text: "It lands in your project as a file you own.", code: `npx shadcn@latest add ${REGISTRY_URL}/pipeline-board.json` },
+];
+
+const faqs = [
+  { q: "Is Opal UI free?", a: "Yes. It is open source under the MIT license, so you can use it in personal and commercial projects." },
+  { q: "What do I need to use it?", a: "React 19, Tailwind CSS 4 and the shadcn CLI. Components install with one command and bring their own dependencies (Motion, Phosphor icons)." },
+  { q: "Does it only work with Next.js?", a: "No. The components are plain React with no Next.js imports, so Vite and other React setups work too." },
+  { q: "Can I change the colours?", a: "Every colour is a CSS variable. Pick one of the six palettes with data-palette on the html tag, or copy a palette block and make your own." },
+  { q: "Does it support right to left languages?", a: "Yes. The kit was built and tested in Arabic and English, so layouts, charts and animations flip correctly." },
+  { q: "How do I update a component later?", a: "Run the same add command again. The code lives in your project, so you decide what to keep from the new version." },
+];
+
+/** Swiss style section label: number, rule, name. */
+function Label({ n, children }: { n: string; children: React.ReactNode }) {
+  return (
+    <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+      <span className="tabular-nums text-ink">{n}</span>
+      <span className="h-px w-10 bg-[var(--op-line-2)]" aria-hidden />
+      {children}
+    </p>
+  );
+}
+
 export default function Landing() {
+  const meta = [
+    ["Opal UI", "Dashboard kit"],
+    [`${docs.length} components`, `${templates.length} templates`],
+    ["React 19", "Tailwind CSS 4"],
+    ["MIT license", "Free and open source"],
+  ];
+  const stats = [
+    { value: String(docs.length), label: "Components" },
+    { value: String(templates.length), label: "Templates" },
+    { value: String(palettes.length), label: "Palettes" },
+    { value: "2", label: "Themes" },
+    { value: "2", label: "Directions, LTR and RTL" },
+  ];
   return (
     <div className="flex min-h-dvh flex-col">
       <SmoothScroll />
       <SiteHeader />
       <main id="main" className="flex-1">
-        <section className="mx-auto grid w-full max-w-[90rem] grid-cols-[minmax(0,1fr)] justify-items-center gap-7 px-4 pb-16 pt-20 text-center sm:px-6 lg:pt-28">
-          <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full bg-glass-2 px-3 py-1 text-sm font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)]">
-              <span className="size-1.5 rounded-full bg-[var(--op-mint)]" aria-hidden />
-              {docs.length} components, free and open source
-            </span>
-          </Reveal>
-          <div className="grid gap-1">
-            <RiseText text="Dashboards" delay={0.1} className="text-5xl font-semibold leading-none tracking-[-0.04em] sm:text-7xl" />
-            <RiseText as="p" text="that feel alive" delay={0.3} className="text-5xl font-semibold leading-none tracking-[-0.04em] text-muted-foreground sm:text-7xl" />
-          </div>
-          <Reveal delay={0.5}>
-            <p className="max-w-[560px] text-lg text-muted-foreground text-pretty">
-              Calm, colourful React components for CRM and admin apps. Copy one in with a single command.
-            </p>
-          </Reveal>
-          <Reveal delay={0.6} className="flex flex-wrap justify-center gap-3">
-            <Link href="/components" className="inline-flex h-11 items-center gap-2 rounded-full bg-pill px-5 text-base font-semibold text-on-pill transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98]">
-              Browse components
-              <ArrowRight className="size-4" />
-            </Link>
-            <Link href="/templates" className="inline-flex h-11 items-center gap-2 rounded-full bg-glass-2 px-5 text-base font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)] transition-colors duration-300 hover:bg-glass-3">
-              View templates
-            </Link>
-          </Reveal>
-          <Reveal delay={0.7} className="w-full min-w-0 max-w-[520px]">
-            <div className="flex items-center gap-2 rounded-full bg-[#16151f] py-1.5 pe-1.5 ps-4 text-[#e8e6f3]">
-              <span className="text-white/40">$</span>
-              <code className="min-w-0 flex-1 truncate text-start font-mono text-[13px]">{install}</code>
-              <CopyButton text={install} className="text-white/60 hover:bg-white/10 hover:text-white" />
-            </div>
-          </Reveal>
-        </section>
-
-        <section aria-label="Live example" className="px-4 pb-28 sm:px-6">
-          <LiveDashboard />
-        </section>
-
-        <section className="mx-auto grid w-full max-w-5xl gap-10 px-4 pb-28 sm:grid-cols-3 sm:px-6">
-          {reasons.map(({ icon: I, title, text }, i) => (
-            <Reveal key={title} delay={i * 0.08} className="grid content-start gap-3">
-              <span className="grid size-11 place-items-center rounded-full bg-well">
-                <I className="size-5" weight="bold" />
-              </span>
-              <h2 className="text-lg font-semibold">{title}</h2>
-              <p className="text-muted-foreground">{text}</p>
+        {/* Hero: Swiss grid, one oversized word, the opal ring cut in half by the fold */}
+        <section className="relative isolate -mt-[68px] flex min-h-[min(100svh,1000px)] flex-col overflow-hidden pt-[68px]">
+          <HeroLogo />
+          <div className="relative mx-auto flex w-full max-w-[90rem] flex-1 flex-col px-4 pt-10 sm:px-6">
+            <Reveal className="grid grid-cols-2 gap-y-4 border-t border-[var(--op-line-2)] sm:grid-cols-4">
+              {meta.map(([a, b]) => (
+                <div key={a} className="grid gap-0.5 pt-3 text-xs uppercase tracking-[0.14em]">
+                  <span className="font-semibold">{a}</span>
+                  <span className="text-muted-foreground">{b}</span>
+                </div>
+              ))}
             </Reveal>
-          ))}
+            <div className="mt-12 grid justify-items-center gap-3 text-center sm:mt-16">
+              <Reveal delay={0.15}>
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground sm:text-base">Dashboard components that feel</p>
+              </Reveal>
+              <RiseText text="alive." delay={0.25} className="text-[clamp(5.5rem,19vw,17rem)] font-semibold leading-[0.8] tracking-[-0.07em]" />
+            </div>
+            <div className="mt-auto grid gap-6 pb-8 pt-10 max-lg:pb-[min(46vw,360px)] lg:grid-cols-12 lg:items-end lg:pb-12">
+              <Reveal delay={0.55} className="lg:col-span-3">
+                <p className="max-w-[340px] text-muted-foreground text-pretty max-lg:mx-auto max-lg:text-center">
+                  KPI tiles, charts, a pipeline board, notifications and whole templates, made of glass and soft motion.
+                </p>
+              </Reveal>
+              <Reveal delay={0.65} className="grid min-w-0 justify-items-end gap-3 max-lg:justify-items-center lg:col-span-4 lg:col-start-9">
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Link href="/components" className="inline-flex h-11 items-center gap-2 rounded-full bg-pill px-5 text-base font-semibold text-on-pill transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98]">
+                    Browse components
+                    <ArrowRight className="size-4" />
+                  </Link>
+                  <Link href="/templates" className="inline-flex h-11 items-center gap-2 rounded-full bg-glass-2 px-5 text-base font-semibold shadow-[inset_0_0_0_1px_var(--op-line-2)] backdrop-blur-md transition-colors duration-300 hover:bg-glass-3">
+                    Templates
+                  </Link>
+                </div>
+                <div className="flex w-full min-w-0 max-w-[420px] items-center gap-2 rounded-full bg-[#16151f] py-1.5 pe-1.5 ps-4 text-[#e8e6f3]">
+                  <span className="text-white/40">$</span>
+                  <code className="min-w-0 flex-1 truncate font-mono text-[13px]">{install}</code>
+                  <CopyButton text={install} className="text-white/60 hover:bg-white/10 hover:text-white" />
+                </div>
+              </Reveal>
+            </div>
+          </div>
         </section>
 
-        <section className="px-4 pb-28 sm:px-6">
-          <TaglineReveal text="Your admin panel should feel as good as the product you sell." />
+        {/* Numbers */}
+        <section aria-label="Opal UI in numbers" className="mx-auto w-full max-w-[90rem] px-4 py-16 sm:px-6">
+          <Reveal>
+            <dl className="grid grid-cols-2 border-y border-[var(--op-line-2)] sm:grid-cols-5">
+              {stats.map((s, i) => (
+                <div key={s.label} className={`grid gap-1 py-7 sm:px-5 ${i ? "sm:border-s sm:border-[var(--op-line-2)]" : ""} ${i > 1 ? "max-sm:border-t max-sm:border-[var(--op-line-2)]" : ""} ${i === stats.length - 1 ? "max-sm:col-span-2" : ""}`}>
+                  <dd className="text-5xl font-semibold tracking-[-0.04em] tabular-nums">{s.value}</dd>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </section>
 
-        <section className="mx-auto grid w-full max-w-[90rem] gap-8 px-4 pb-28 sm:px-6">
-          <Reveal className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-4xl font-semibold tracking-[-0.03em]">Start from a template</h2>
-            <Link href="/templates" className="inline-flex items-center gap-1.5 text-sm font-semibold underline decoration-line-2 underline-offset-4 hover:decoration-current">
+        {/* Components, live */}
+        <section className="mx-auto grid w-full max-w-[90rem] gap-10 px-4 pb-28 pt-8 sm:px-6">
+          <Reveal className="grid gap-5 lg:grid-cols-12 lg:items-end">
+            <div className="grid gap-4 lg:col-span-7">
+              <Label n="01">Components</Label>
+              <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-balance">Live, not screenshots.</h2>
+            </div>
+            <p className="text-lg text-muted-foreground lg:col-span-4 lg:col-start-9">Every block is the real component. Hover the chart, drag a deal, switch the theme.</p>
+          </Reveal>
+          <Bento />
+
+          {/* Index of every component */}
+          <Reveal className="grid gap-4 pt-6">
+            <div className="flex items-end justify-between gap-4 border-b border-[var(--op-line-2)] pb-3">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Index</h3>
+              <Link href="/components" className="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline">
+                All {docs.length} components
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+              {docs.map((d, i) => (
+                <li key={d.slug}>
+                  <Link href={`/components/${d.slug}`} className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-2 border-b border-[var(--op-line)] py-3.5">
+                    <span className="text-xs font-semibold tabular-nums text-faint">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="truncate font-semibold transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">{d.title}</span>
+                    <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                      {d.group}
+                      <ArrowUpRight className="size-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </section>
+
+        {/* Templates */}
+        <section className="mx-auto grid w-full max-w-[90rem] gap-10 px-4 pb-28 sm:px-6">
+          <Reveal className="grid gap-5 lg:grid-cols-12 lg:items-end">
+            <div className="grid gap-4 lg:col-span-7">
+              <Label n="02">Templates</Label>
+              <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-balance">Whole dashboards, ready to copy.</h2>
+            </div>
+            <Link href="/templates" className="inline-flex items-center gap-1.5 text-sm font-semibold hover:underline lg:col-span-3 lg:col-start-10 lg:justify-self-end">
               All templates
               <ArrowRight className="size-4" />
             </Link>
@@ -97,7 +177,7 @@ export default function Landing() {
                 <Link href={t.href} className="pane group grid gap-4 overflow-hidden p-3">
                   <span className="block overflow-hidden rounded-[20px] shadow-[inset_0_0_0_1px_var(--op-line)]">
                     {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
-                    <img src={t.image} alt={`${t.title} template`} className="aspect-[1440/813] w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]" />
+                    <img src={t.image} alt={`${t.title} template`} className="aspect-[1440/813] w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]" />
                   </span>
                   <span className="flex items-center justify-between gap-3 px-3 pb-2">
                     <span className="grid gap-0.5">
@@ -112,20 +192,91 @@ export default function Landing() {
           </div>
         </section>
 
+        {/* Install */}
+        <section className="mx-auto grid w-full max-w-[90rem] gap-10 px-4 pb-28 sm:px-6">
+          <Reveal className="grid gap-4">
+            <Label n="03">Install</Label>
+            <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-balance">Three commands. Then it is yours.</h2>
+          </Reveal>
+          <div className="grid gap-4 lg:grid-cols-3">
+            {steps.map((s, i) => (
+              <Reveal key={s.title} delay={i * 0.08} className="grid min-w-0 content-start gap-4 border-t border-[var(--op-line-2)] pt-5">
+                <span className="text-6xl font-semibold leading-none tracking-[-0.05em] text-faint tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="text-lg font-semibold">{s.title}</h3>
+                  <p className="text-muted-foreground">{s.text}</p>
+                </div>
+                <CodeBlock title="terminal" code={s.code} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Palettes */}
+        <section className="mx-auto grid w-full max-w-[90rem] gap-10 px-4 pb-28 sm:px-6 lg:grid-cols-12 lg:items-center">
+          <Reveal className="grid gap-4 lg:col-span-5">
+            <Label n="04">Palettes</Label>
+            <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-balance">Six palettes. One attribute.</h2>
+            <p className="text-lg text-muted-foreground">
+              Pick one and this whole page changes. In your app it is <code className="font-mono text-base">data-palette</code> on the html tag, and every colour is a token you can edit.
+            </p>
+          </Reveal>
+          <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
+            <PalettePicker />
+          </Reveal>
+        </section>
+
+        <section className="px-4 pb-28 sm:px-6">
+          <TaglineReveal text="Your admin panel should feel as good as the product you sell." />
+        </section>
+
+        {/* FAQ */}
+        <section className="mx-auto grid w-full max-w-[90rem] gap-10 px-4 pb-28 sm:px-6 lg:grid-cols-12">
+          <Reveal className="grid content-start gap-4 lg:col-span-4">
+            <Label n="05">Questions</Label>
+            <h2 className="text-5xl font-semibold leading-[0.95] tracking-[-0.04em]">Good to know.</h2>
+          </Reveal>
+          <div className="grid border-t border-[var(--op-line-2)] lg:col-span-7 lg:col-start-6">
+            {faqs.map((f, i) => (
+              <Reveal key={f.q} delay={i * 0.04}>
+                <details className="group border-b border-[var(--op-line-2)] [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-[var(--op-primary)]">
+                    {f.q}
+                    <CaretDown className="size-4 flex-none transition-transform duration-300 group-open:rotate-180" />
+                  </summary>
+                  <p className="pb-5 text-muted-foreground text-pretty">{f.a}</p>
+                </details>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Closing */}
         <section className="mx-auto w-full max-w-[90rem] px-4 pb-12 sm:px-6">
-          <Reveal className="relative grid justify-items-center gap-5 overflow-hidden rounded-[32px] bg-[var(--op-dock)] px-6 py-20 text-center text-[var(--op-on-dock)]">
-            <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[80%] -translate-x-1/2 rounded-full opacity-40 blur-[90px]" style={{ background: "linear-gradient(90deg, var(--op-sky), var(--op-mint), var(--op-coral))" }} />
-            <OpalMark className="relative size-16" />
-            <h2 className="relative max-w-[680px] text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl">Build the dashboard your team will enjoy</h2>
-            <div className="relative flex flex-wrap justify-center gap-3">
-              <Link href="/components" className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-base font-semibold text-[#1d1b2e] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98]">
-                Get started
-                <ArrowRight className="size-4" />
-              </Link>
-              <a href={REPO_URL} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-white/10 px-5 text-base font-semibold shadow-[inset_0_0_0_1px_rgba(255,255,255,.18)] transition-colors duration-300 hover:bg-white/15">
-                <GithubLogo className="size-4" weight="fill" />
-                Star on GitHub
-              </a>
+          <Reveal className="relative isolate grid min-h-[480px] overflow-hidden rounded-[36px] bg-[var(--op-dock)] px-6 py-14 text-[var(--op-on-dock)] sm:px-12 lg:grid-cols-12 lg:items-center">
+            <OpalMark className="pointer-events-none absolute -bottom-[30%] -end-[18%] -z-10 size-[min(110vw,620px)] opacity-95 max-lg:-bottom-[45%] max-lg:-end-[40%]" />
+            <div className="grid content-start gap-8 lg:col-span-7">
+              <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--op-on-dock)]/60">
+                <span className="tabular-nums text-[var(--op-on-dock)]">06</span>
+                <span className="h-px w-10 bg-white/25" aria-hidden />
+                Start
+              </p>
+              <h2 className="max-w-[640px] text-5xl font-semibold leading-[0.95] tracking-[-0.04em] text-balance sm:text-6xl">Build the dashboard your team will enjoy.</h2>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/components" className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-base font-semibold text-[#1d1b2e] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98]">
+                  Get started
+                  <ArrowRight className="size-4" />
+                </Link>
+                <a href={REPO_URL} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-white/10 px-5 text-base font-semibold shadow-[inset_0_0_0_1px_rgba(255,255,255,.18)] backdrop-blur-md transition-colors duration-300 hover:bg-white/15">
+                  <GithubLogo className="size-4" weight="fill" />
+                  Star on GitHub
+                </a>
+              </div>
+              <div className="grid max-w-[520px] grid-cols-3 border-t border-white/15 pt-4 text-xs uppercase tracking-[0.14em]">
+                <span><b className="block font-semibold">{docs.length}</b><span className="text-[var(--op-on-dock)]/60">Components</span></span>
+                <span><b className="block font-semibold">{templates.length}</b><span className="text-[var(--op-on-dock)]/60">Templates</span></span>
+                <span><b className="block font-semibold">MIT</b><span className="text-[var(--op-on-dock)]/60">License</span></span>
+              </div>
             </div>
           </Reveal>
         </section>

@@ -1,13 +1,62 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { EnvelopeSimple, Phone, Trophy } from "@phosphor-icons/react";
+import { OpalMark } from "@/components/admin/logo";
+import { useInitialAppearance } from "@/lib/appearance-client";
+import { PALETTE_COOKIE, palettes, paletteSwatches, savePref, type Palette } from "@/lib/prefs";
+import { ActivityFeed } from "@/registry/opal/activity-feed";
 import { BarChart } from "@/registry/opal/bar-chart";
 import { Gauge } from "@/registry/opal/gauge";
-import { Equaliser, KpiTile, MiniBars, MiniRing, Sparkline } from "@/registry/opal/kpi-tile";
+import { KpiTile, MiniBars, Sparkline } from "@/registry/opal/kpi-tile";
+import { PalettePicker as Picker } from "@/registry/opal/palette-picker";
 import { PipelineBoard, type PipelineCard } from "@/registry/opal/pipeline-board";
 
 const CALM = [0.22, 1, 0.36, 1] as const;
+const EXPO = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * The hero's giant opal ring. It blooms in (scale, turn and un-blur), keeps
+ * turning its wavy edge like the logo, and sinks and grows slightly as you
+ * scroll. The section clips its lower half.
+ */
+export function HeroLogo() {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  return (
+    <div ref={ref} aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
+      <motion.div style={reduce ? undefined : { y, scale }} className="translate-y-1/2">
+        <motion.div
+          initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6, rotate: -40, filter: "blur(24px)" }}
+          animate={{ opacity: 1, scale: 1, rotate: 0, filter: "blur(0px)" }}
+          transition={{ duration: 1.8, ease: EXPO, delay: 0.15 }}
+        >
+          <OpalMark className="size-[min(92vw,760px)] drop-shadow-[0_40px_120px_rgba(169,159,248,.45)]" />
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
+
+/** One dashboard card that lands (fade, rise, settle) in reading order when it scrolls into view. */
+function Land({ i, className, children }: { i: number; className?: string; children: React.ReactNode }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 26, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.9, ease: EXPO, delay: 0.05 + i * 0.08 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 /** Rises into view once, when the block scrolls into the viewport. */
 export function Reveal({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
@@ -30,78 +79,83 @@ const daily = [12, 9, 14, 7, 11, 16, 13, 18, 15, 17, 10, 21, 19, 24].map((v, i) 
   return { label: `${d} ${25 + i > 30 ? "Dec" : "Nov"}`, short: String(d), value: v, details: [{ label: "Won", value: Math.round(v * 0.21) }] };
 });
 
-const EXPO = [0.16, 1, 0.3, 1] as const;
-
-/** One dashboard card that lands (fade, rise, settle) in reading order once it scrolls into view. */
-function Land({ i, className, children }: { i: number; className?: string; children: React.ReactNode }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 26, scale: 0.985 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.9, ease: EXPO, delay: 0.05 + i * 0.08 }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/**
- * A small live dashboard made of the real components. The cards land one by
- * one like the Opal dashboard; hover the chart, drag a deal.
- */
-export function LiveDashboard() {
+/** Bento grid of live components: everything here is the real component. */
+export function Bento() {
   const [cards, setCards] = useState<PipelineCard[]>([
     { id: "b1", column: "qualified", title: "Bloom Dental", subtitle: "Demo Thursday", value: 9300 },
-    { id: "b4", column: "qualified", title: "Vela Studios", subtitle: "Needs SSO", value: 15750 },
     { id: "b2", column: "proposal", title: "Northwind Clinics", subtitle: "Sent Monday", value: 18400 },
     { id: "b3", column: "won", title: "Kestrel Labs", subtitle: "Signed Dec 2", value: 27100 },
   ]);
-  const panel = "pane grid min-w-0 content-start gap-3 p-5";
+  const cell = "pane grid min-w-0 content-start gap-4 overflow-hidden p-5";
+  const caption = (t: string, d: string) => (
+    <div className="grid gap-1">
+      <h3 className="font-semibold">{t}</h3>
+      <p className="text-sm text-muted-foreground">{d}</p>
+    </div>
+  );
   return (
-    <div className="relative mx-auto w-full max-w-6xl">
-      <div aria-hidden className="pointer-events-none absolute inset-x-[10%] -top-8 bottom-24 -z-10 rounded-full opacity-50 blur-[100px]" style={{ background: "linear-gradient(90deg, var(--op-sky), var(--op-mint), var(--op-coral))" }} />
-      <div className="grid gap-4 rounded-[32px] bg-glass-2 p-3 shadow-[inset_0_0_0_1px_var(--op-line-2)] sm:p-4 lg:grid-cols-12">
-        <div className="grid grid-cols-2 gap-3 lg:col-span-5">
-          <Land i={0}>
-            <KpiTile index={0} tone="sky" label="New leads" value={48} delta={0.214} note="vs yesterday" chart={<MiniBars values={[31, 39, 48]} />} />
-          </Land>
-          <Land i={1}>
-            <KpiTile index={1} tone="mint" label="Win rate" value={0.372} format={(n) => `${(n * 100).toFixed(1)}%`} delta={-0.018} deltaPoints note="vs last week" chart={<Sparkline values={[0.41, 0.36, 0.39, 0.35, 0.38, 0.37]} />} />
-          </Land>
-          <Land i={2}>
-            <KpiTile index={2} tone="lemon" label="Open tickets" value={17} note="5 waiting on you" chart={<MiniRing share={0.71} />} />
-          </Land>
-          <Land i={3}>
-            <KpiTile index={3} tone="coral" label="First reply" value={23} format={(n) => `${Math.round(n)} min`} note="median" chart={<Equaliser values={[0.4, 0.55, 0.35, 0.7, 0.5, 0.62, 0.45, 0.8]} />} />
-          </Land>
+    <div className="grid gap-4 lg:grid-cols-6">
+      <Land i={0} className={`${cell} lg:col-span-4`}>
+        {caption("Bar chart", "Hover the bars: a lens follows you and the card shows that day.")}
+        <BarChart points={daily} valueLabel="New deals" height={200} />
+      </Land>
+      <Land i={1} className={`${cell} lg:col-span-2`}>
+        {caption("Gauge", "One number out of 100 that sweeps into place.")}
+        <Gauge value={74} delta={5} label="Pipeline health" caption="out of 100" />
+      </Land>
+      <Land i={2} className={`${cell} lg:col-span-2`}>
+        {caption("KPI tiles", "Count up, show the change and a mini chart.")}
+        <div className="grid grid-cols-2 gap-3">
+          <KpiTile index={0} tone="sky" label="New leads today" value={48} delta={0.214} note="vs yesterday" chart={<MiniBars values={[31, 39, 48]} />} />
+          <KpiTile index={1} tone="mint" label="Win rate" value={0.372} format={(n) => `${(n * 100).toFixed(1)}%`} delta={-0.018} deltaPoints note="vs last week" chart={<Sparkline values={[0.41, 0.36, 0.39, 0.35, 0.38, 0.37]} />} />
         </div>
-        <Land i={4} className={`${panel} lg:col-span-7`}>
-          <h3 className="text-[15px] font-semibold">New deals</h3>
-          <BarChart points={daily} valueLabel="New deals" height={210} />
-        </Land>
-        <Land i={5} className={`${panel} lg:col-span-4`}>
-          <h3 className="text-[15px] font-semibold">Pipeline health</h3>
-          <Gauge value={74} delta={5} label="Pipeline health" caption="out of 100" />
-        </Land>
-        <Land i={6} className={`${panel} lg:col-span-8`}>
-          <h3 className="text-[15px] font-semibold">Pipeline</h3>
-          <PipelineBoard
-            columns={[
-              { id: "qualified", title: "Qualified", tone: "var(--op-sky)" },
-              { id: "proposal", title: "Proposal", tone: "var(--op-lemon)" },
-              { id: "won", title: "Won", tone: "var(--op-mint)" },
+      </Land>
+      <Land i={3} className={`${cell} lg:col-span-4`}>
+        {caption("Pipeline board", "Drag a deal to another stage. Counts and totals roll live.")}
+        <PipelineBoard
+          columns={[
+            { id: "qualified", title: "Qualified", tone: "var(--op-sky)" },
+            { id: "proposal", title: "Proposal", tone: "var(--op-lemon)" },
+            { id: "won", title: "Won", tone: "var(--op-mint)" },
+          ]}
+          cards={cards}
+          onMove={(id, column) => setCards((cs) => cs.map((c) => (c.id === id ? { ...c, column } : c)))}
+        />
+      </Land>
+      <Land i={4} className={`${cell} lg:col-span-6`}>
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-center">
+          {caption("Activity feed", "Calls, emails and moves on a calm timeline, staggered in as it loads.")}
+          <ActivityFeed
+            items={[
+              { id: "a1", icon: <Trophy className="size-4" weight="bold" />, tone: "var(--op-mint)", title: <><b>Kestrel Labs</b> moved to Won</>, meta: "$27,100, annual plan", time: "9:42" },
+              { id: "a2", icon: <Phone className="size-4" weight="bold" />, tone: "var(--op-sky)", title: <>Call with <b>Atlas Freight</b></>, meta: "34 min, follow up Friday", time: "8:15" },
+              { id: "a3", icon: <EnvelopeSimple className="size-4" weight="bold" />, tone: "var(--op-lemon)", title: <>Proposal sent to <b>Northwind Clinics</b></>, time: "Mon" },
             ]}
-            cards={cards}
-            onMove={(id, column) => setCards((cs) => cs.map((c) => (c.id === id ? { ...c, column } : c)))}
           />
-        </Land>
-      </div>
+        </div>
+      </Land>
     </div>
   );
 }
+
+const paletteLabel: Record<Palette, string> = { opal: "Opal", mono: "Mono", pastel: "Pastel", ocean: "Ocean", sage: "Sage", teal: "Teal" };
+
+/** Switches the whole site's palette live, using the kit's palette picker. */
+export function PalettePicker() {
+  const [current, setCurrent] = useState<string>(useInitialAppearance().palette);
+  return (
+    <Picker
+      value={current}
+      onChange={(p) => {
+        document.documentElement.dataset.palette = p;
+        savePref(PALETTE_COOKIE, p);
+        setCurrent(p);
+      }}
+      options={palettes.map((p) => ({ id: p, label: paletteLabel[p], colors: paletteSwatches[p] }))}
+    />
+  );
+}
+
 
 /** Large statement whose words light up one by one as it scrolls into view. */
 export function TaglineReveal({ text }: { text: string }) {
