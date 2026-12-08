@@ -3,6 +3,7 @@ import { ArrowRight, ArrowsLeftRight, Copy, GithubLogo, Palette, Sparkle } from 
 import { OpalMark } from "@/components/admin/logo";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { PalettePicker, Showcase, TaglineReveal } from "@/components/site/landing-client";
 import { CodeBlock } from "@/app/components/code-block";
 import { docs, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
@@ -22,6 +23,7 @@ const features = [
 export default function Landing() {
   return (
     <div className="flex min-h-dvh flex-col">
+      <SmoothScroll />
       <SiteHeader />
       <main id="main" className="flex-1">
         <section className="mx-auto grid w-full max-w-[90rem] grid-cols-[minmax(0,1fr)] gap-12 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center lg:pt-20">

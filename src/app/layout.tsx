@@ -5,7 +5,6 @@ import { I18nProvider } from "@/lib/i18n/client";
 import { AppearanceProvider } from "@/lib/appearance-client";
 import { getAppearance, getI18n } from "@/lib/i18n/server";
 import "./globals.css";
-import { SmoothScroll } from "@/components/site/smooth-scroll";
 
 // Reads the language cookie (and later the admin session) on every request.
 export const instant = false;
@@ -43,7 +42,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${urbanist.variable} ${tajawal.variable} h-full`}
     >
       <body className="min-h-full">
-        <SmoothScroll />
         <div className="mesh pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
           <i />
           <i />

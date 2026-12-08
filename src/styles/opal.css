@@ -786,3 +786,21 @@
 :root[data-theme-switch]::view-transition-new(root) {
   z-index: 2;
 }
+
+/* Opal logo: the wavy ring turns slowly while its colours stay still. */
+.op-logo-spin,
+.op-logo-counter {
+  transform-box: view-box;
+  transform-origin: 32px 32px;
+  animation: op-logo-turn 16s linear infinite;
+}
+.op-logo-counter {
+  animation-direction: reverse;
+}
+@keyframes op-logo-turn {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-logo-spin,
+  .op-logo-counter { animation: none; }
+}
