@@ -6,7 +6,7 @@ import { OpalMark } from "@/components/admin/logo";
 import { DocsThemeToggle } from "@/app/components/theme";
 import { REPO_URL } from "@/lib/docs/components";
 
-/** Top bar of the public site: logo, Components, Dashboard example, GitHub, theme. */
+/** Top bar of the public site: logo, Components, Templates, GitHub, theme. */
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 backdrop-blur-[14px]">
@@ -19,8 +19,8 @@ export function SiteHeader() {
           <Link href="/components" className="rounded-full px-3 py-2 transition-colors duration-300 hover:bg-well">
             Components
           </Link>
-          <Link href="/dashboard" className="rounded-full px-3 py-2 transition-colors duration-300 hover:bg-well max-sm:hidden">
-            Dashboard
+          <Link href="/templates" className="rounded-full px-3 py-2 transition-colors duration-300 hover:bg-well max-sm:hidden">
+            Templates
           </Link>
           <a
             href={REPO_URL}

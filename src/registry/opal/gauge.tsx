@@ -24,7 +24,8 @@ export function Gauge({ value, delta, label, caption }: { value: number; delta?:
     const c = animate(v, value, { duration: 1.6, delay: 0.3, ease: [0.65, 0, 0.35, 1] });
     return () => c.stop();
   }, [value, reduce, v]);
-  const len = useTransform(v, (x) => x / 100);
+  // Dash drawn by hand: motion's pathLength leaves a dot at the end of the arc with round caps.
+  const dash = useTransform(v, (x) => (x < 0.5 ? "0 2" : `${x / 100} 2`));
   const kx = useTransform(v, (x) => 120 + 90 * Math.cos(Math.PI - (x / 100) * Math.PI));
   const ky = useTransform(v, (x) => 125 - 90 * Math.sin(Math.PI - (x / 100) * Math.PI));
   const txt = useTransform(v, (x) => String(Math.round(x)));
@@ -47,7 +48,7 @@ export function Gauge({ value, delta, label, caption }: { value: number; delta?:
           <line key={i} {...tk} stroke="var(--op-primary)" strokeWidth={2} strokeLinecap="round" style={{ opacity: i <= lit ? 0.85 : 0.14, transition: "opacity .25s" }} />
         ))}
         <path d={ARC} fill="none" stroke="var(--op-well)" strokeWidth={16} strokeLinecap="round" />
-        <motion.path d={ARC} fill="none" stroke={`url(#${id}g)`} strokeWidth={16} strokeLinecap="round" style={{ pathLength: len }} />
+        <motion.path d={ARC} pathLength={1} fill="none" stroke={`url(#${id}g)`} strokeWidth={16} strokeLinecap="round" style={{ strokeDasharray: dash }} />
         <motion.circle r={10} cx={kx} cy={ky} fill="var(--op-surface)" stroke="var(--op-primary)" strokeWidth={3} />
         <motion.circle r={4} cx={kx} cy={ky} fill="var(--op-primary)" />
       </svg>

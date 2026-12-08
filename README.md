@@ -102,11 +102,18 @@ Every colour is a CSS variable on `<html>`. Two attributes pick the set: `data-p
 | `--op-c1` … `--op-c5` | Chart series |
 | `--op-up` / `--op-down` / `--op-warn` | Success, danger and warning |
 
-## Example dashboard
+## Templates
 
-The repo includes a full admin dashboard built with these components: overview, orders, join requests, providers and an audit log, in English and Arabic.
+Whole dashboards built from the components, each with its own layout. Open one live at `/templates`, then copy its folder into your app.
 
-<img src="brand/screenshots/dashboard.jpg" alt="Example admin dashboard built with Opal UI" width="100%" />
+| Template | Layout | Folder |
+| --- | --- | --- |
+| **Sales CRM** | Top bar, KPI strip, revenue vs target, pipeline health, draggable pipeline, deals, lead sources, activity | `src/app/templates/sales` |
+| **Operations admin** | Side dock, coloured KPI tiles, requests chart, orders, join requests, providers, audit log, Arabic and English | `src/app/(dashboard)` |
+
+<img src="public/templates/sales.jpg" alt="Sales CRM template" width="100%" />
+
+<img src="public/templates/operations.jpg" alt="Operations admin template" width="100%" />
 
 ## Run locally
 
@@ -117,7 +124,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000> for the landing page, `/components` for the docs and `/dashboard` for the example.
+Open <http://localhost:3000> for the landing page, `/components` for the docs and `/templates` for the full dashboards.
 
 ## Roadmap
 

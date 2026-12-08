@@ -30,7 +30,7 @@ export function SiteFooter() {
         </span>
         <span className="flex gap-4">
           <Link href="/components" className={link}>Components</Link>
-          <Link href="/dashboard" className={link}>Dashboard example</Link>
+          <Link href="/templates" className={link}>Templates</Link>
         </span>
       </div>
     </footer>
