@@ -40,6 +40,7 @@ export const docIcon: Record<string, Icon> = {
   "live-pill": Pulse,
   "data-table": SortAscending,
   "activity-feed": ListBullets,
+  "bar-chart": ChartBar,
   "area-chart": ChartLineUp,
   "bar-list": Rows,
   gauge: Gauge,

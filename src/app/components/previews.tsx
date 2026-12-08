@@ -5,6 +5,7 @@ import { CheckCircle, EnvelopeSimple, HourglassMedium, MagnifyingGlass, NotePenc
 import { ActivityFeed } from "@/registry/opal/activity-feed";
 import { AreaChart } from "@/registry/opal/area-chart";
 import { Avatar, AvatarStack } from "@/registry/opal/avatar";
+import { BarChart } from "@/registry/opal/bar-chart";
 import { BarList } from "@/registry/opal/bar-list";
 import { DataTable } from "@/registry/opal/data-table";
 import { Gauge } from "@/registry/opal/gauge";
@@ -200,6 +201,18 @@ export const previews: Record<string, () => React.ReactNode> = {
           { id: "a3", icon: <EnvelopeSimple className="size-4" weight="bold" />, tone: "var(--op-lemon)", title: <>Proposal sent to <b>Northwind Clinics</b></>, time: "Mon" },
           { id: "a4", icon: <NotePencil className="size-4" weight="bold" />, tone: "var(--op-coral)", title: <>Note on <b>Bloom Dental</b></>, meta: "Wants pricing for 3 locations", time: "Dec 4" },
         ]}
+      />
+    </div>
+  ),
+  "bar-chart": () => (
+    <div className="pane w-full max-w-3xl p-5">
+      <BarChart
+        valueLabel="Requests"
+        points={[41, 41, 43, 24, 38, 47, 44, 52, 45, 50, 39, 56, 50, 63].map((v, i) => {
+          const day = ((23 + i) % 30) + 1;
+          const month = 23 + i >= 30 ? "Dec" : "Nov";
+          return { label: `${day} ${month}`, short: String(day), value: v, details: [{ label: "Offer accepted", value: Math.round(v * 0.66) }, { label: "Completed", value: Math.round(v * 0.52) }] };
+        })}
       />
     </div>
   ),

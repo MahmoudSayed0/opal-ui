@@ -358,6 +358,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar chart",
+      "description": "Pill bars with a striped fill, an average line and a glowing lens on the chosen bar, with a tooltip card. Hover, tap or arrow keys.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

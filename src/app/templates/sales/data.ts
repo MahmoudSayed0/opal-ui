@@ -56,3 +56,18 @@ export const leaders = [
   { name: "Salma Ibrahim", won: 51900, quota: 0.73 },
   { name: "Lina Farouk", won: 37420, quota: 0.58 },
 ];
+
+/** New deals created per day, last 14 days. */
+export const dailyDeals = [12, 9, 14, 7, 11, 16, 13, 18, 15, 17, 10, 21, 19, 24].map((v, i) => {
+  const day = 25 + i > 30 ? 25 + i - 30 : 25 + i;
+  const month = 25 + i > 30 ? "Dec" : "Nov";
+  return {
+    label: `${day} ${month}`,
+    short: String(day),
+    value: v,
+    details: [
+      { label: "Qualified", value: Math.round(v * 0.58) },
+      { label: "Won", value: Math.round(v * 0.21) },
+    ],
+  };
+});

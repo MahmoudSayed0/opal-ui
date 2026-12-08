@@ -6,7 +6,7 @@ import { ArrowDown, ArrowUp, Bell, EnvelopeSimple, NotePencil, Phone, Trophy } f
 import { OpalMark } from "@/components/admin/logo";
 import { DocsThemeToggle } from "@/app/components/theme";
 import { ActivityFeed } from "@/registry/opal/activity-feed";
-import { AreaChart } from "@/registry/opal/area-chart";
+import { BarChart } from "@/registry/opal/bar-chart";
 import { Avatar } from "@/registry/opal/avatar";
 import { BarList } from "@/registry/opal/bar-list";
 import { CountUp } from "@/registry/opal/count-up";
@@ -21,7 +21,7 @@ import { SearchInput } from "@/registry/opal/search-input";
 import { SegmentedControl } from "@/registry/opal/segmented-control";
 import { StatusPill } from "@/registry/opal/status-pill";
 import { cn } from "@/lib/utils";
-import { deals, kpis, leaders, pipeline, revenue, revenueLabels, sources, stages, target } from "./data";
+import { dailyDeals, deals, kpis, leaders, pipeline, sources, stages } from "./data";
 
 const money = (n: number) => (n >= 100000 ? `$${(n / 1000).toFixed(0)}k` : n >= 10000 ? `$${(n / 1000).toFixed(1)}k` : `$${n.toLocaleString("en-US")}`);
 const fmt = { money, pct: (n: number) => `${(n * 100).toFixed(1)}%`, days: (n: number) => `${Math.round(n)} days` } as const;
@@ -124,16 +124,8 @@ export function SalesDashboard() {
         </section>
 
         <div className="grid gap-5 xl:grid-cols-12">
-          <Panel className="xl:col-span-8" title="Revenue" description="Closed won against target, every two weeks">
-            <AreaChart
-              labels={revenueLabels}
-              series={[
-                { name: "Revenue", values: revenue },
-                { name: "Target", values: target },
-              ]}
-              format={money}
-              height={260}
-            />
+          <Panel className="xl:col-span-8" title="New deals" description={`${dailyDeals.reduce((a, d) => a + d.value, 0)} deals created in the last 14 days`}>
+            <BarChart points={dailyDeals} valueLabel="New deals" height={250} />
           </Panel>
           <Panel className="xl:col-span-4" title="Pipeline health" description="Coverage, velocity and stalled deals">
             <Gauge value={74} delta={5} label="Pipeline health" caption="out of 100" />
