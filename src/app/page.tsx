@@ -80,10 +80,13 @@ export default function Landing() {
               <Reveal now delay={0.15}>
                 <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                   <span className="h-px w-10 bg-[var(--op-line-2)]" aria-hidden />
-                  Dashboard components, softly
+                  Opal UI, free and open source
                 </p>
               </Reveal>
-              <RiseText text="iridescent." delay={0.25} letterClassName="op-iridescent" className="-ms-[0.04em] text-[clamp(3.6rem,15vw,13.5rem)] font-semibold leading-[0.9] tracking-[-0.065em]" />
+              <h1 aria-label="Dashboard components, softly animated." className="-ms-[0.04em] grid text-[clamp(3rem,9.6vw,9rem)] font-semibold leading-[0.92] tracking-[-0.055em]">
+                <RiseText as="span" text="Dashboard components," delay={0.2} className="block" />
+                <RiseText as="span" text="softly animated." delay={0.45} letterClassName="op-iridescent" className="block" />
+              </h1>
               <div className="mt-6 grid gap-6 border-t border-[var(--op-line-2)] pt-6 lg:grid-cols-12 lg:items-start">
                 <Reveal now delay={0.55} className="lg:col-span-4">
                   <p className="max-w-[380px] text-muted-foreground text-pretty">
