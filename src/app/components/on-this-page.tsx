@@ -20,16 +20,33 @@ export function OnThisPage({
   const [active, setActive] = useState(sections[0]?.id);
   const reduce = useReducedMotion();
   useEffect(() => {
-    const els = sections.map((s) => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
-    const io = new IntersectionObserver(
-      (entries) => {
-        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (hit) setActive(hit.target.id);
-      },
-      { rootMargin: "-90px 0px -55% 0px" },
-    );
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    const ids = sections.map((x) => x.id);
+    let raf = 0;
+    // The active section is the last one whose top has passed a line under the
+    // header. At the very bottom of the page the last section wins, so short
+    // final sections still get selected; scrolling back up reselects earlier ones.
+    const update = () => {
+      raf = 0;
+      const line = 140;
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top - line <= 0) current = id;
+      }
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = ids[ids.length - 1];
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, [sections]);
 
   const ext = "inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-ink";
@@ -51,6 +68,7 @@ export function OnThisPage({
               )}
               <a
                 href={`#${s.id}`}
+                onClick={() => setActive(s.id)}
                 className={cn("transition-colors duration-300", active === s.id ? "font-semibold text-ink" : "text-muted-foreground hover:text-ink")}
               >
                 {s.label}

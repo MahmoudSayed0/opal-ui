@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { CountUp } from "./count-up";
 import { cn } from "@/lib/utils";
 
 export interface PipelineColumn {
@@ -22,7 +23,7 @@ export interface PipelineCard {
 
 /**
  * A deals pipeline as columns of cards. Drag a card to another stage; the
- * cards glide into place and the stage totals update. You own the data:
+ * cards glide into place and each stage's count and total roll to the new numbers. You own the data:
  * update it in `onMove`.
  */
 export function PipelineBoard({
@@ -68,9 +69,23 @@ export function PipelineBoard({
                 <span className="inline-flex items-center gap-2 text-sm font-semibold">
                   <span className="size-2 rounded-full" style={{ background: col.tone ?? "var(--op-primary)" }} aria-hidden />
                   {col.title}
-                  <span className="rounded-full bg-glass-3 px-1.5 text-[11px] font-bold tabular-nums">{list.length}</span>
+                  <span className="relative inline-grid min-w-5 overflow-hidden rounded-full bg-glass-3 px-1.5 text-center text-[11px] font-bold tabular-nums">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.span
+                        key={list.length}
+                        initial={reduce ? { opacity: 0 } : { y: 10, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={reduce ? { opacity: 0 } : { y: -10, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        {list.length}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
                 </span>
-                <span className="text-xs font-semibold tabular-nums text-muted-foreground">{format(total)}</span>
+                <span className="text-xs font-semibold tabular-nums text-muted-foreground">
+                  <CountUp value={total} format={format} duration={0.6} />
+                </span>
               </header>
               {list.map((card) => (
                 <motion.div

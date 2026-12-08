@@ -341,7 +341,7 @@
       "name": "pipeline-board",
       "type": "registry:ui",
       "title": "Pipeline board",
-      "description": "Deals pipeline: drag cards between stages, totals update.",
+      "description": "Deals pipeline: drag cards between stages, counts and totals roll live.",
       "dependencies": [
         "motion"
       ],
@@ -351,6 +351,10 @@
       "files": [
         {
           "path": "src/registry/opal/pipeline-board.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/registry/opal/count-up.tsx",
           "type": "registry:ui"
         }
       ]
