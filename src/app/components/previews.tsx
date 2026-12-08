@@ -2,7 +2,15 @@
 
 import { useState } from "react";
 import { CheckCircle, EnvelopeSimple, HourglassMedium, MagnifyingGlass, NotePencil, PaperPlaneTilt, Phone, Trophy, XCircle } from "@phosphor-icons/react";
+import { ChartPieSlice, ClipboardText, Gear, SquaresFour, UsersThree, Wrench } from "@phosphor-icons/react";
 import { ActivityFeed } from "@/registry/opal/activity-feed";
+import { DetailDrawer } from "@/registry/opal/detail-drawer";
+import { NotificationCenter, type Notice } from "@/registry/opal/notification-center";
+import { PageHeader } from "@/registry/opal/page-header";
+import { PalettePicker } from "@/registry/opal/palette-picker";
+import { SideDock } from "@/registry/opal/side-dock";
+import { PALETTE_COOKIE, paletteSwatches, palettes, savePref, type Palette } from "@/lib/prefs";
+import { useInitialAppearance } from "@/lib/appearance-client";
 import { AreaChart } from "@/registry/opal/area-chart";
 import { Avatar, AvatarStack } from "@/registry/opal/avatar";
 import { BarChart } from "@/registry/opal/bar-chart";
@@ -167,7 +175,107 @@ function PipelinePreview() {
   );
 }
 
+function NotifyPreview() {
+  const [items, setItems] = useState<Notice[]>([
+    { id: "n1", icon: <Trophy className="size-4" weight="bold" />, tone: "var(--op-mint)", title: "Kestrel Labs signed", body: "$27,100 annual plan, closed by Youssef", time: "2 min ago" },
+    { id: "n2", icon: <EnvelopeSimple className="size-4" weight="bold" />, tone: "var(--op-sky)", title: "Merit Bank replied", body: "They want pricing for 40 seats", time: "18 min ago" },
+    { id: "n3", icon: <NotePencil className="size-4" weight="bold" />, tone: "var(--op-lemon)", title: "Lina mentioned you", body: "On Bloom Dental: can you join Thursday's demo?", time: "1 h ago" },
+    { id: "n4", icon: <Phone className="size-4" weight="bold" />, tone: "var(--op-coral)", title: "Missed call from Atlas Freight", time: "Yesterday", read: true },
+  ]);
+  return (
+    <div className="flex h-[440px] w-full items-start justify-center pt-4">
+      <div className="pane inline-flex items-center gap-2 p-1.5">
+        <span className="px-3 text-sm font-semibold">Northstar</span>
+        <NotificationCenter
+          items={items}
+          onRead={(id) => setItems((xs) => xs.map((x) => (x.id === id ? { ...x, read: true } : x)))}
+          onReadAll={() => setItems((xs) => xs.map((x) => ({ ...x, read: true })))}
+        />
+      </div>
+    </div>
+  );
+}
+
+function DockPreview() {
+  const [v, setV] = useState("overview");
+  const items = [
+    { value: "overview", label: "Overview", icon: SquaresFour },
+    { value: "orders", label: "Orders", icon: ClipboardText, badge: 4 },
+    { value: "team", label: "Team", icon: UsersThree },
+    { value: "reports", label: "Reports", icon: ChartPieSlice },
+    { value: "tools", label: "Tools", icon: Wrench },
+    { value: "settings", label: "Settings", icon: Gear },
+  ];
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-10">
+      <SideDock items={items} value={v} onSelect={setV} />
+      <SideDock items={items.slice(0, 5)} value={v} onSelect={setV} orientation="horizontal" />
+    </div>
+  );
+}
+
+function DrawerPreview() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open Atlas Freight</Button>
+      <DetailDrawer
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Atlas Freight"
+        description="Negotiation, owned by Omar Haddad"
+        footer={<><Button variant="outline" onClick={() => setOpen(false)}>Close</Button><Button onClick={() => setOpen(false)}>Mark as won</Button></>}
+      >
+        <dl className="grid grid-cols-2 gap-4 text-sm">
+          <div className="grid gap-1"><dt className="text-muted-foreground">Value</dt><dd className="text-2xl font-semibold">$42,750</dd></div>
+          <div className="grid gap-1"><dt className="text-muted-foreground">Close date</dt><dd className="text-2xl font-semibold">Dec 23</dd></div>
+        </dl>
+        <div className="mt-6">
+          <ActivityFeed
+            items={[
+              { id: "x1", icon: <Phone className="size-4" weight="bold" />, tone: "var(--op-sky)", title: "Call with Hana from Atlas", meta: "Asked for annual terms", time: "8:15" },
+              { id: "x2", icon: <EnvelopeSimple className="size-4" weight="bold" />, tone: "var(--op-lemon)", title: "Proposal v2 sent", time: "Mon" },
+            ]}
+          />
+        </div>
+      </DetailDrawer>
+    </>
+  );
+}
+
+const paletteNames: Record<Palette, string> = { opal: "Opal", mono: "Mono", pastel: "Pastel", ocean: "Ocean", sage: "Sage", teal: "Teal" };
+function PalettePreview() {
+  const [v, setV] = useState<string>(useInitialAppearance().palette);
+  return (
+    <div className="w-full max-w-lg">
+      <PalettePicker
+        value={v}
+        onChange={(id) => {
+          document.documentElement.dataset.palette = id;
+          savePref(PALETTE_COOKIE, id);
+          setV(id);
+        }}
+        options={palettes.map((p) => ({ id: p, label: paletteNames[p], colors: paletteSwatches[p] }))}
+      />
+    </div>
+  );
+}
+
 export const previews: Record<string, () => React.ReactNode> = {
+  "notification-center": NotifyPreview,
+  "side-dock": DockPreview,
+  "detail-drawer": DrawerPreview,
+  "palette-picker": PalettePreview,
+  "page-header": () => (
+    <div className="w-full max-w-3xl">
+      <PageHeader
+        eyebrow="Tuesday, December 8"
+        title="Good morning, Salma"
+        description="7 deals need you today, and Merit Bank is waiting on pricing."
+        actions={<><Button variant="outline">Export</Button><Button>New deal</Button></>}
+      />
+    </div>
+  ),
   panel: () => (
     <Panel className="w-full max-w-md" title="Team quota" description="December, 18 working days left" action={<Button variant="outline" size="sm">Details</Button>}>
       <p className="text-3xl font-semibold tracking-tight">$184,250 <span className="text-base font-medium text-muted-foreground">of $240k</span></p>

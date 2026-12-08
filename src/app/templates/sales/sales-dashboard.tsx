@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUp, Bell, EnvelopeSimple, NotePencil, Phone, Trophy } from "@phosphor-icons/react";
+import { ArrowDown, ArrowUp, EnvelopeSimple, NotePencil, Phone, Trophy } from "@phosphor-icons/react";
 import { OpalMark } from "@/components/admin/logo";
 import { DocsThemeToggle } from "@/app/components/theme";
 import { ActivityFeed } from "@/registry/opal/activity-feed";
@@ -15,6 +15,7 @@ import { Gauge } from "@/registry/opal/gauge";
 import { Sparkline } from "@/registry/opal/kpi-tile";
 import { LivePill } from "@/registry/opal/live-pill";
 import { NavPills } from "@/registry/opal/nav-pills";
+import { NotificationCenter, type Notice } from "@/registry/opal/notification-center";
 import { Panel } from "@/registry/opal/panel";
 import { PipelineBoard } from "@/registry/opal/pipeline-board";
 import { SearchInput } from "@/registry/opal/search-input";
@@ -41,6 +42,11 @@ export function SalesDashboard() {
   const [range, setRange] = useState<"month" | "quarter" | "year">("month");
   const [q, setQ] = useState("");
   const [cards, setCards] = useState(pipeline);
+  const [notices, setNotices] = useState<Notice[]>([
+    { id: "n1", icon: <Trophy className="size-4" weight="bold" />, tone: "var(--op-mint)", title: "Kestrel Labs signed", body: "$27,100 annual plan", time: "2 min ago" },
+    { id: "n2", icon: <EnvelopeSimple className="size-4" weight="bold" />, tone: "var(--op-sky)", title: "Merit Bank replied", body: "They want pricing for 40 seats", time: "18 min ago" },
+    { id: "n3", icon: <Phone className="size-4" weight="bold" />, tone: "var(--op-coral)", title: "Missed call from Atlas Freight", time: "Yesterday", read: true },
+  ]);
   const rows = deals.filter((d) => d.company.toLowerCase().includes(q.toLowerCase()));
 
   return (
@@ -65,10 +71,11 @@ export function SalesDashboard() {
             />
           </div>
           <div className="flex flex-none items-center gap-1">
-            <button type="button" aria-label="Notifications" className="relative grid size-10 place-items-center rounded-full transition-colors hover:bg-well max-sm:hidden">
-              <Bell className="size-[18px]" />
-              <span className="absolute end-2.5 top-2.5 size-2 rounded-full bg-[var(--op-coral)] ring-2 ring-[var(--op-bg)]" />
-            </button>
+            <NotificationCenter
+              items={notices}
+              onRead={(id) => setNotices((xs) => xs.map((x) => (x.id === id ? { ...x, read: true } : x)))}
+              onReadAll={() => setNotices((xs) => xs.map((x) => ({ ...x, read: true })))}
+            />
             <DocsThemeToggle />
             <Avatar name="Salma Ibrahim" />
           </div>

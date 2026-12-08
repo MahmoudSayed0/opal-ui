@@ -376,6 +376,100 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Notification center",
+      "description": "Bell with an unread badge that opens a panel of notices; mark one or all as read.",
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/notification-center.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "side-dock",
+      "type": "registry:ui",
+      "title": "Side dock",
+      "description": "Dark icon rail with a sliding active circle, badges and tooltips; horizontal for phones.",
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/side-dock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "detail-drawer",
+      "type": "registry:ui",
+      "title": "Detail drawer",
+      "description": "Glass panel that slides in from the side to show one record.",
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/detail-drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page header",
+      "description": "Page title that rises in, with eyebrow, description and actions.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/page-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "palette-picker",
+      "type": "registry:ui",
+      "title": "Palette picker",
+      "description": "Swatch cards to pick a colour palette, with a sliding selection ring.",
+      "dependencies": [
+        "motion",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/palette-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -11,6 +11,8 @@ export const docs: DocEntry[] = [
   { slug: "status-pill", title: "Status pill", group: "Data display", description: "Tinted labels with a dot or an icon, for badges and table cells." },
   { slug: "empty-state", title: "Empty state", group: "Data display", description: "What a list shows when there is nothing in it." },
   { slug: "count-up", title: "Count up", group: "Data display", description: "A number that counts up to its value." },
+  { slug: "page-header", title: "Page header", group: "Layout", description: "A page title that rises in, with an eyebrow, description and actions." },
+  { slug: "detail-drawer", title: "Detail drawer", group: "Layout", description: "A glass panel that slides in from the side to show one record." },
   { slug: "panel", title: "Panel", group: "Layout", description: "A glass card with an optional title, description and action." },
   { slug: "avatar", title: "Avatar", group: "Data display", description: "A photo or initials on a tint from the name, and a stack of overlapping avatars." },
   { slug: "rating", title: "Rating", group: "Data display", description: "Five stars filled to the value, with an optional review count." },
@@ -24,8 +26,11 @@ export const docs: DocEntry[] = [
   { slug: "search-input", title: "Search input", group: "Inputs", description: "A round search field with a clear button." },
   { slug: "pipeline-board", title: "Pipeline board", group: "CRM", description: "A deals pipeline: drag cards between stages and the totals update." },
   { slug: "nav-pills", title: "Nav pills", group: "Navigation", description: "Pill navigation whose highlight stretches toward the new item, then settles." },
+  { slug: "side-dock", title: "Side dock", group: "Navigation", description: "The dark icon rail: a light circle slides to the active item, with badges and tooltips." },
   { slug: "segmented-control", title: "Segmented control", group: "Navigation", description: "Equal width tabs with a sliding highlight and counts." },
+  { slug: "palette-picker", title: "Palette picker", group: "Foundation", description: "Swatch cards to pick a colour palette, with a sliding selection ring." },
   { slug: "theme-toggle", title: "Theme toggle", group: "Foundation", description: "Light and dark switch: the new theme spreads out of the button as a soft wave." },
+  { slug: "notification-center", title: "Notification center", group: "Feedback", description: "A bell with an unread badge that opens a panel of notices." },
   { slug: "confirm-dialog", title: "Confirm dialog", group: "Feedback", description: "One dialog for every confirmation, with an optional required reason." },
 ];
 
