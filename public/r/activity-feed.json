@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "activity-feed",
+  "title": "Activity feed",
+  "description": "Vertical timeline of recent events.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/registry/opal/activity-feed.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\n\nexport interface ActivityItem {\n  id: string;\n  icon: ReactNode;\n  /** Any CSS colour for the icon's dot; defaults to the brand tint. */\n  tone?: string;\n  title: ReactNode;\n  meta?: ReactNode;\n  time: string;\n}\n\n/** A vertical timeline of recent events: calls, emails, deals moved, notes. */\nexport function ActivityFeed({ items }: { items: ActivityItem[] }) {\n  const reduce = useReducedMotion();\n  return (\n    <ol className=\"relative grid gap-5 before:absolute before:inset-y-2 before:start-[17px] before:w-px before:bg-[var(--op-line-2)]\">\n      {items.map((it, i) => (\n        <motion.li\n          key={it.id}\n          className=\"relative flex gap-3\"\n          initial={reduce ? false : { opacity: 0, y: 10 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.5, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}\n        >\n          <span\n            className=\"relative z-[1] grid size-9 flex-none place-items-center rounded-full text-ink ring-4 ring-[var(--op-bg)]\"\n            style={{ background: it.tone ?? \"var(--op-primary-soft)\" }}\n          >\n            {it.icon}\n          </span>\n          <div className=\"grid min-w-0 flex-1 gap-0.5 pt-1\">\n            <p className=\"text-sm\">{it.title}</p>\n            {it.meta && <p className=\"text-[12.5px] text-muted-foreground\">{it.meta}</p>}\n          </div>\n          <time className=\"flex-none pt-1 text-xs text-faint\">{it.time}</time>\n        </motion.li>\n      ))}\n    </ol>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

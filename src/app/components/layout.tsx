@@ -7,7 +7,8 @@ import { DocsNav } from "./docs-nav";
 export const metadata = { title: { default: "Components", template: "%s | Opal UI" } };
 
 export default function DocsLayout({ children }: LayoutProps<"/components">) {
-  const groups = [...new Set(docs.map((d) => d.group))];
+  const order = ["Foundation", "Layout", "Data display", "Charts", "Navigation", "Inputs", "CRM", "Feedback"];
+  const groups = order.filter((g) => docs.some((d) => d.group === g));
   return (
     <div className="flex min-h-dvh w-full flex-col">
       <SmoothScroll />

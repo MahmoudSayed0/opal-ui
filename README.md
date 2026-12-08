@@ -69,6 +69,17 @@ npx shadcn@latest add https://raw.githubusercontent.com/MahmoudSayed0/opal-ui/ma
 | `empty-state` | Icon, one line, a hint and an optional action for empty lists |
 | `confirm-dialog` | One dialog for every confirmation, with an optional required reason |
 | `count-up` | A number that counts up to its value |
+| `panel` | Glass card with a title, description and action |
+| `avatar` | Photo or initials tinted from the name, plus an overlapping stack |
+| `rating` | Five stars filled to the value, with a review count |
+| `live-pill` | Mint pill with a pulsing dot for live numbers |
+| `data-table` | Table with sortable columns, row hover and an empty message |
+| `activity-feed` | Vertical timeline of recent calls, emails and changes |
+| `area-chart` | Soft area chart for one or two series, with a hover tooltip |
+| `bar-list` | Ranked horizontal bars that grow in one after another |
+| `gauge` | Half circle 0 to 100 score that sweeps into place |
+| `search-input` | Round search field with a clear button |
+| `pipeline-board` | Deals pipeline: drag cards between stages, totals update |
 | `opal-theme` | Tokens, palettes and the glass, tile and well styles |
 
 Replace `kpi-tile` in the install command with any name above. Every component has a live preview and its full source on the components site (run it locally, then open `/components`).

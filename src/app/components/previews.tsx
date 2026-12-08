@@ -1,7 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle, HourglassMedium, MagnifyingGlass, PaperPlaneTilt, XCircle } from "@phosphor-icons/react";
+import { CheckCircle, EnvelopeSimple, HourglassMedium, MagnifyingGlass, NotePencil, PaperPlaneTilt, Phone, Trophy, XCircle } from "@phosphor-icons/react";
+import { ActivityFeed } from "@/registry/opal/activity-feed";
+import { AreaChart } from "@/registry/opal/area-chart";
+import { Avatar, AvatarStack } from "@/registry/opal/avatar";
+import { BarList } from "@/registry/opal/bar-list";
+import { DataTable } from "@/registry/opal/data-table";
+import { Gauge } from "@/registry/opal/gauge";
+import { LivePill } from "@/registry/opal/live-pill";
+import { Panel } from "@/registry/opal/panel";
+import { PipelineBoard, type PipelineCard } from "@/registry/opal/pipeline-board";
+import { Rating } from "@/registry/opal/rating";
+import { SearchInput } from "@/registry/opal/search-input";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog, type ConfirmOptions } from "@/registry/opal/confirm-dialog";
 import { CountUp } from "@/registry/opal/count-up";
@@ -102,7 +113,128 @@ function ConfirmPreview() {
   );
 }
 
+const deals = [
+  { id: "d1", company: "Northwind Clinics", owner: "Salma Ibrahim", stage: "Proposal", value: 18400, close: "Dec 19" },
+  { id: "d2", company: "Atlas Freight", owner: "Omar Haddad", stage: "Negotiation", value: 42750, close: "Dec 23" },
+  { id: "d3", company: "Bloom Dental", owner: "Lina Farouk", stage: "Qualified", value: 9300, close: "Jan 08" },
+  { id: "d4", company: "Kestrel Labs", owner: "Youssef Nabil", stage: "Won", value: 27100, close: "Dec 02" },
+];
+
+function TablePreview() {
+  return (
+    <div className="pane w-full max-w-3xl p-4">
+      <DataTable
+        rows={deals}
+        columns={[
+          { key: "company", header: "Company", sort: (r) => r.company, cell: (r) => <span className="font-semibold">{r.company}</span> },
+          { key: "owner", header: "Owner", sort: (r) => r.owner, cell: (r) => <span className="inline-flex items-center gap-2"><Avatar name={r.owner} size="sm" />{r.owner}</span> },
+          { key: "stage", header: "Stage", cell: (r) => <StatusPill tone={r.stage === "Won" ? "success" : r.stage === "Negotiation" ? "warning" : "info"}>{r.stage}</StatusPill> },
+          { key: "close", header: "Close", sort: (r) => r.close },
+          { key: "value", header: "Value", align: "end", sort: (r) => r.value, cell: (r) => `$${r.value.toLocaleString()}` },
+        ]}
+      />
+    </div>
+  );
+}
+
+function SearchPreview() {
+  const [q, setQ] = useState("Atlas");
+  return <SearchInput value={q} onChange={setQ} placeholder="Search contacts" />;
+}
+
+function PipelinePreview() {
+  const [cards, setCards] = useState<PipelineCard[]>([
+    { id: "p1", column: "qualified", title: "Bloom Dental", subtitle: "3 locations, wants a demo", value: 9300 },
+    { id: "p2", column: "qualified", title: "Harbor Coffee", subtitle: "Inbound from webinar", value: 4800 },
+    { id: "p3", column: "proposal", title: "Northwind Clinics", subtitle: "Sent Monday", value: 18400 },
+    { id: "p4", column: "negotiation", title: "Atlas Freight", subtitle: "Asking for annual terms", value: 42750 },
+    { id: "p5", column: "won", title: "Kestrel Labs", subtitle: "Signed Dec 2", value: 27100 },
+  ]);
+  return (
+    <div className="w-full">
+      <PipelineBoard
+        columns={[
+          { id: "qualified", title: "Qualified", tone: "var(--op-sky)" },
+          { id: "proposal", title: "Proposal", tone: "var(--op-lemon)" },
+          { id: "negotiation", title: "Negotiation", tone: "var(--op-coral)" },
+          { id: "won", title: "Won", tone: "var(--op-mint)" },
+        ]}
+        cards={cards}
+        onMove={(id, column) => setCards((cs) => cs.map((c) => (c.id === id ? { ...c, column } : c)))}
+      />
+    </div>
+  );
+}
+
 export const previews: Record<string, () => React.ReactNode> = {
+  panel: () => (
+    <Panel className="w-full max-w-md" title="Team quota" description="December, 18 working days left" action={<Button variant="outline" size="sm">Details</Button>}>
+      <p className="text-3xl font-semibold tracking-tight">$184,250 <span className="text-base font-medium text-muted-foreground">of $240k</span></p>
+    </Panel>
+  ),
+  avatar: () => (
+    <div className="grid justify-items-center gap-6">
+      <div className="flex items-center gap-3">
+        <Avatar name="Salma Ibrahim" size="lg" />
+        <Avatar name="Omar Haddad" />
+        <Avatar name="Lina Farouk" size="sm" />
+      </div>
+      <AvatarStack names={["Salma Ibrahim", "Omar Haddad", "Lina Farouk", "Youssef Nabil", "Dina Samir", "Karim Adel"]} size="md" />
+    </div>
+  ),
+  rating: () => (
+    <div className="grid gap-3">
+      <Rating value={4.7} count={312} />
+      <Rating value={3.5} count={48} />
+      <Rating value={5} />
+    </div>
+  ),
+  "live-pill": () => <LivePill value={12} label="reps online" />,
+  "data-table": TablePreview,
+  "activity-feed": () => (
+    <div className="pane w-full max-w-lg p-5">
+      <ActivityFeed
+        items={[
+          { id: "a1", icon: <Trophy className="size-4" weight="bold" />, tone: "var(--op-mint)", title: <><b>Kestrel Labs</b> moved to Won</>, meta: "$27,100, annual plan", time: "9:42" },
+          { id: "a2", icon: <Phone className="size-4" weight="bold" />, tone: "var(--op-sky)", title: <>Call with <b>Atlas Freight</b></>, meta: "34 min, follow up on Friday", time: "Yesterday" },
+          { id: "a3", icon: <EnvelopeSimple className="size-4" weight="bold" />, tone: "var(--op-lemon)", title: <>Proposal sent to <b>Northwind Clinics</b></>, time: "Mon" },
+          { id: "a4", icon: <NotePencil className="size-4" weight="bold" />, tone: "var(--op-coral)", title: <>Note on <b>Bloom Dental</b></>, meta: "Wants pricing for 3 locations", time: "Dec 4" },
+        ]}
+      />
+    </div>
+  ),
+  "area-chart": () => (
+    <div className="pane w-full max-w-3xl p-5">
+      <AreaChart
+        labels={["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].flatMap((m) => [`${m} 1`, `${m} 15`])}
+        series={[
+          { name: "Revenue", values: [31, 34, 33, 38, 41, 39, 44, 47, 46, 52, 55, 61].map((v) => v * 1000) },
+          { name: "Target", values: [35, 35, 37, 37, 40, 40, 43, 43, 47, 47, 52, 52].map((v) => v * 1000) },
+        ]}
+        format={(n) => `$${(n / 1000).toFixed(1)}k`}
+      />
+    </div>
+  ),
+  "bar-list": () => (
+    <div className="pane w-full max-w-md p-5">
+      <BarList
+        items={[
+          { label: "Referrals", value: 142 },
+          { label: "Website", value: 118 },
+          { label: "LinkedIn", value: 87 },
+          { label: "Events", value: 41 },
+          { label: "Cold email", value: 23 },
+        ]}
+      />
+    </div>
+  ),
+  gauge: () => (
+    <div className="w-[300px]">
+      <Gauge value={78} delta={6} label="Pipeline health" caption="out of 100" />
+    </div>
+  ),
+  "search-input": SearchPreview,
+  "pipeline-board": PipelinePreview,
   "kpi-tile": KpiPreview,
   "status-pill": StatusPreview,
   "empty-state": () => (

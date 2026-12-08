@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "live-pill",
+  "title": "Live pill",
+  "description": "Mint pill with a pulsing dot for live numbers.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/registry/opal/live-pill.tsx",
+      "content": "\"use client\";\n\nimport { CountUp } from \"./count-up\";\n\n/** A mint pill with a pulsing dot for live numbers: \"12 online now\". */\nexport function LivePill({ value, label }: { value: number; label: string }) {\n  return (\n    <span className=\"inline-flex h-[34px] items-center gap-2 rounded-full bg-mint pe-3.5 ps-3 text-[13.5px] font-semibold text-[#14202a]\">\n      <span className=\"relative flex size-2\" aria-hidden>\n        <span className=\"absolute inset-0 animate-ping rounded-full bg-current opacity-50 motion-reduce:animate-none\" />\n        <span className=\"relative size-2 rounded-full bg-current\" />\n      </span>\n      <CountUp value={value} format={(n) => String(Math.round(n))} />\n      <span className=\"font-medium\">{label}</span>\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/registry/opal/count-up.tsx",
+      "content": "\"use client\";\n\nimport { useEffect } from \"react\";\nimport { animate, motion, useMotionValue, useReducedMotion, useTransform } from \"motion/react\";\n\n/** A number that counts up to its value. Respects reduced motion. */\nexport function CountUp({\n  value,\n  format = (n) => String(Math.round(n)),\n  duration = 1.2,\n  delay = 0,\n  className,\n}: {\n  value: number;\n  format?: (n: number) => string;\n  duration?: number;\n  delay?: number;\n  className?: string;\n}) {\n  const reduce = useReducedMotion();\n  const mv = useMotionValue(reduce ? value : 0);\n  const text = useTransform(mv, (v) => format(v));\n  useEffect(() => {\n    if (reduce) {\n      mv.set(value);\n      return;\n    }\n    const c = animate(mv, value, { duration, delay, ease: [0.33, 1, 0.68, 1] });\n    return () => c.stop();\n  }, [value, duration, delay, reduce, mv]);\n  return <motion.span className={className}>{text}</motion.span>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

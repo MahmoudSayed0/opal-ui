@@ -3,7 +3,7 @@ export interface DocEntry {
   slug: string;
   title: string;
   description: string;
-  group: "Foundation" | "Data display" | "Navigation" | "Feedback";
+  group: "Foundation" | "Layout" | "Data display" | "Charts" | "Navigation" | "Inputs" | "CRM" | "Feedback";
 }
 
 export const docs: DocEntry[] = [
@@ -11,6 +11,17 @@ export const docs: DocEntry[] = [
   { slug: "status-pill", title: "Status pill", group: "Data display", description: "Tinted labels with a dot or an icon, for badges and table cells." },
   { slug: "empty-state", title: "Empty state", group: "Data display", description: "What a list shows when there is nothing in it." },
   { slug: "count-up", title: "Count up", group: "Data display", description: "A number that counts up to its value." },
+  { slug: "panel", title: "Panel", group: "Layout", description: "A glass card with an optional title, description and action." },
+  { slug: "avatar", title: "Avatar", group: "Data display", description: "A photo or initials on a tint from the name, and a stack of overlapping avatars." },
+  { slug: "rating", title: "Rating", group: "Data display", description: "Five stars filled to the value, with an optional review count." },
+  { slug: "live-pill", title: "Live pill", group: "Data display", description: "A mint pill with a pulsing dot for live numbers." },
+  { slug: "data-table", title: "Data table", group: "Data display", description: "A clean table with sortable columns, row hover and an empty message." },
+  { slug: "activity-feed", title: "Activity feed", group: "Data display", description: "A vertical timeline of recent calls, emails and changes." },
+  { slug: "area-chart", title: "Area chart", group: "Charts", description: "A soft area chart for one or two series, with a hover tooltip." },
+  { slug: "bar-list", title: "Bar list", group: "Charts", description: "Ranked horizontal bars that grow in one after another." },
+  { slug: "gauge", title: "Gauge", group: "Charts", description: "A half circle score from 0 to 100 that sweeps up into place." },
+  { slug: "search-input", title: "Search input", group: "Inputs", description: "A round search field with a clear button." },
+  { slug: "pipeline-board", title: "Pipeline board", group: "CRM", description: "A deals pipeline: drag cards between stages and the totals update." },
   { slug: "nav-pills", title: "Nav pills", group: "Navigation", description: "Pill navigation whose highlight stretches toward the new item, then settles." },
   { slug: "segmented-control", title: "Segmented control", group: "Navigation", description: "Equal width tabs with a sliding highlight and counts." },
   { slug: "theme-toggle", title: "Theme toggle", group: "Foundation", description: "Light and dark switch: the new theme spreads out of the button as a soft wave." },

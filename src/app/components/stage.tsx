@@ -23,7 +23,7 @@ export function Stage({ children, files }: { children: ReactNode; files: { name:
         />
       </div>
       {tab === "preview" ? (
-        <div className="relative rounded-[24px] bg-glass-2 shadow-[inset_0_0_0_1px_var(--op-line-2)]">
+        <div className="relative min-w-0 rounded-[24px] bg-glass-2 shadow-[inset_0_0_0_1px_var(--op-line-2)]">
           <button
             type="button"
             onClick={() => setRun((n) => n + 1)}
@@ -33,7 +33,7 @@ export function Stage({ children, files }: { children: ReactNode; files: { name:
           >
             <ArrowCounterClockwise className="size-4" weight="bold" />
           </button>
-          <div key={run} className="flex min-h-[320px] items-center justify-center overflow-x-auto p-6 sm:p-12">
+          <div key={run} className="grid min-h-[320px] min-w-0 grid-cols-[minmax(0,1fr)] place-items-center p-6 sm:p-12">
             {children}
           </div>
         </div>
