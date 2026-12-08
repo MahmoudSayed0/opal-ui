@@ -43,6 +43,7 @@ import {
   type Theme,
 } from "@/lib/prefs";
 import { cn } from "@/lib/utils";
+import { revealTheme } from "@/registry/opal/theme-toggle";
 import { Logo } from "./logo";
 import { CALM, EXPO, IN_OUT } from "./motion";
 import { laterNav, mainNav, type NavItem } from "./nav";
@@ -341,7 +342,7 @@ function DockButton({
 }: {
   icon: Icon;
   label: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<HTMLElement>) => void;
   href?: string;
   current?: boolean;
   expanded?: boolean;
@@ -455,7 +456,7 @@ function Dock() {
         <DockButton
           icon={look.theme === "dark" ? Sun : Moon}
           label={look.theme === "dark" ? t.nav.toLight : t.nav.toDark}
-          onClick={() => look.setTheme(look.theme === "dark" ? "light" : "dark")}
+          onClick={(e) => revealTheme(e.currentTarget, () => look.setTheme(look.theme === "dark" ? "light" : "dark"))}
           className="max-lg:hidden"
         />
         <DockButton icon={SignOut} label={t.nav.signOut} href="/login" className="max-lg:hidden" />

@@ -775,3 +775,14 @@
     transition-duration: 1ms !important;
   }
 }
+
+/* Theme switch (theme-toggle): turn off the default cross fade so only the
+   wave reveal plays, with the new theme drawn on top. */
+:root[data-theme-switch]::view-transition-old(root),
+:root[data-theme-switch]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-theme-switch]::view-transition-new(root) {
+  z-index: 2;
+}

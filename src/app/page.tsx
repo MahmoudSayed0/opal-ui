@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowsLeftRight, Copy, GithubLogo, Palette, Sparkle } from "@phosphor-icons/react/dist/ssr";
 import { OpalMark } from "@/components/admin/logo";
+import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { PalettePicker, Showcase, TaglineReveal } from "@/components/site/landing-client";
 import { CodeBlock } from "@/app/components/code-block";
@@ -118,17 +119,7 @@ export default function Landing() {
           </div>
         </section>
       </main>
-      <footer className="mx-auto flex w-full max-w-[90rem] flex-wrap items-center justify-between gap-3 px-4 pb-8 text-sm text-muted-foreground sm:px-6">
-        <span className="inline-flex items-center gap-2">
-          <OpalMark className="size-5" />
-          Opal UI, MIT license
-        </span>
-        <span className="flex gap-4">
-          <Link href="/components" className="hover:text-ink">Components</Link>
-          <Link href="/dashboard" className="hover:text-ink">Dashboard example</Link>
-          <a href={REPO_URL} target="_blank" rel="noreferrer" className="hover:text-ink">GitHub</a>
-        </span>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

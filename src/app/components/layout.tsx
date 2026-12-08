@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { docs } from "@/lib/docs/components";
 import { DocsNav } from "./docs-nav";
@@ -20,6 +21,7 @@ export default function DocsLayout({ children }: LayoutProps<"/components">) {
           {children}
         </main>
       </div>
+      <SiteFooter />
     </div>
   );
 }

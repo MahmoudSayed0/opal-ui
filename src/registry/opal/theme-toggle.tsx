@@ -13,7 +13,7 @@ export type Theme = "light" | "dark";
  * turned by `phase`. Every frame uses the same point count so the browser can
  * blend between them.
  */
-function wave(x: number, y: number, r: number, amp: number, phase: number, points = 96, waves = 7) {
+function wave(x: number, y: number, r: number, amp: number, phase: number, points = 48, waves = 6) {
   const pts: string[] = [];
   for (let i = 0; i < points; i++) {
     const t = (i / points) * Math.PI * 2;
@@ -24,17 +24,46 @@ function wave(x: number, y: number, r: number, amp: number, phase: number, point
   return `polygon(${pts.join(",")})`;
 }
 
-/** Keyframes for the wavy reveal: grows with an ease out while the waves ripple and settle. */
-function waveFrames(x: number, y: number, cover: number, frames = 40) {
+/**
+ * Keyframes for the wavy reveal. The radius grows evenly here and the browser
+ * applies the easing, so a dozen frames are enough and it stays smooth.
+ */
+function waveFrames(x: number, y: number, cover: number, frames = 12) {
   const out: string[] = [];
   for (let f = 0; f <= frames; f++) {
     const p = f / frames;
-    const grow = 1 - Math.pow(1 - p, 3);
-    const r = (cover + 60) * grow;
-    const amp = Math.min(r * 0.14, 46) * (1 - p * 0.85);
-    out.push(wave(x, y, r, amp, p * Math.PI * 2.5));
+    const r = (cover + 50) * p;
+    const amp = Math.min(r * 0.12, 36) * (1 - p);
+    out.push(wave(x, y, r, amp, p * Math.PI * 2));
   }
   return out;
+}
+
+/**
+ * Runs `apply` (your theme change) inside a view transition and reveals the new
+ * theme as a soft wave spreading out of `origin`. Falls back to a plain switch
+ * when the browser lacks view transitions or the user prefers reduced motion.
+ */
+export async function revealTheme(origin: Element | null, apply: () => void) {
+  const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!origin || reduce || typeof document.startViewTransition !== "function") return apply();
+  const root = document.documentElement;
+  root.dataset.themeSwitch = "";
+  const vt = document.startViewTransition(() => flushSync(apply));
+  try {
+    await vt.ready;
+    const { top, left, width, height } = origin.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.animate(
+      { clipPath: waveFrames(x, y, r) },
+      { duration: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+    );
+    await vt.finished;
+  } finally {
+    delete root.dataset.themeSwitch;
+  }
 }
 
 /**
@@ -57,28 +86,7 @@ export function ThemeToggle({
   const ref = useRef<HTMLButtonElement>(null);
   const next: Theme = theme === "dark" ? "light" : "dark";
 
-  const toggle = async () => {
-    const el = ref.current;
-    if (!el || reduce || typeof document.startViewTransition !== "function") return onChange(next);
-    const root = document.documentElement;
-    root.dataset.themeSwitch = "";
-    const vt = document.startViewTransition(() => flushSync(() => onChange(next)));
-    try {
-      await vt.ready;
-      const { top, left, width, height } = el.getBoundingClientRect();
-      const x = left + width / 2;
-      const y = top + height / 2;
-      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      // The frames already carry the easing, so they play back evenly.
-      root.animate(
-        { clipPath: waveFrames(x, y, r) },
-        { duration: 900, easing: "linear", pseudoElement: "::view-transition-new(root)" },
-      );
-      await vt.finished;
-    } finally {
-      delete root.dataset.themeSwitch;
-    }
-  };
+  const toggle = () => revealTheme(ref.current, () => onChange(next));
 
   return (
     <button
