@@ -112,7 +112,7 @@
       "name": "theme-toggle",
       "type": "registry:ui",
       "title": "Theme toggle",
-      "description": "Light and dark switch where the new theme grows out of the button as a circle.",
+      "description": "Light and dark switch where the new theme spreads out of the button as a soft wave.",
       "dependencies": [
         "motion",
         "@phosphor-icons/react"

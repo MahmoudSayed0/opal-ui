@@ -65,7 +65,7 @@ npx shadcn@latest add https://raw.githubusercontent.com/MahmoudSayed0/opal-ui/ma
 | `status-pill` | Tinted status labels with a dot or an icon, for badges and table cells |
 | `nav-pills` | Pill navigation whose highlight stretches toward the new item, then settles |
 | `segmented-control` | Equal width tabs with a sliding highlight, counts and arrow keys |
-| `theme-toggle` | Light and dark switch where the new theme grows out of the button as a circle |
+| `theme-toggle` | Light and dark switch where the new theme spreads out of the button as a soft wave |
 | `empty-state` | Icon, one line, a hint and an optional action for empty lists |
 | `confirm-dialog` | One dialog for every confirmation, with an optional required reason |
 | `count-up` | A number that counts up to its value |

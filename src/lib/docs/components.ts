@@ -13,7 +13,7 @@ export const docs: DocEntry[] = [
   { slug: "count-up", title: "Count up", group: "Data display", description: "A number that counts up to its value." },
   { slug: "nav-pills", title: "Nav pills", group: "Navigation", description: "Pill navigation whose highlight stretches toward the new item, then settles." },
   { slug: "segmented-control", title: "Segmented control", group: "Navigation", description: "Equal width tabs with a sliding highlight and counts." },
-  { slug: "theme-toggle", title: "Theme toggle", group: "Foundation", description: "Light and dark switch: the new theme grows out of the button as a circle." },
+  { slug: "theme-toggle", title: "Theme toggle", group: "Foundation", description: "Light and dark switch: the new theme spreads out of the button as a soft wave." },
   { slug: "confirm-dialog", title: "Confirm dialog", group: "Feedback", description: "One dialog for every confirmation, with an optional required reason." },
 ];
 

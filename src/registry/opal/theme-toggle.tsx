@@ -9,8 +9,37 @@ import { cn } from "@/lib/utils";
 export type Theme = "light" | "dark";
 
 /**
- * Light / dark switch. The new theme grows out of the button as a circle
- * (View Transitions API, falls back to an instant switch); the icon turns.
+ * A wavy blob around (x, y) as a CSS polygon: radius `r`, waves of height `amp`,
+ * turned by `phase`. Every frame uses the same point count so the browser can
+ * blend between them.
+ */
+function wave(x: number, y: number, r: number, amp: number, phase: number, points = 96, waves = 7) {
+  const pts: string[] = [];
+  for (let i = 0; i < points; i++) {
+    const t = (i / points) * Math.PI * 2;
+    // Two sine waves together give a softer, less regular, liquid edge.
+    const d = Math.max(0, r + amp * (Math.sin(waves * t + phase) * 0.7 + Math.sin(3 * t - phase * 1.3) * 0.3));
+    pts.push(`${(x + d * Math.cos(t)).toFixed(1)}px ${(y + d * Math.sin(t)).toFixed(1)}px`);
+  }
+  return `polygon(${pts.join(",")})`;
+}
+
+/** Keyframes for the wavy reveal: grows with an ease out while the waves ripple and settle. */
+function waveFrames(x: number, y: number, cover: number, frames = 40) {
+  const out: string[] = [];
+  for (let f = 0; f <= frames; f++) {
+    const p = f / frames;
+    const grow = 1 - Math.pow(1 - p, 3);
+    const r = (cover + 60) * grow;
+    const amp = Math.min(r * 0.14, 46) * (1 - p * 0.85);
+    out.push(wave(x, y, r, amp, p * Math.PI * 2.5));
+  }
+  return out;
+}
+
+/**
+ * Light / dark switch. The new theme spreads out of the button as a soft, rippling
+ * wave (View Transitions API, falls back to an instant switch); the icon turns.
  * You own the theme state: apply it in `onChange` (class, data attribute, cookie...).
  */
 export function ThemeToggle({
@@ -40,9 +69,10 @@ export function ThemeToggle({
       const x = left + width / 2;
       const y = top + height / 2;
       const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      // The frames already carry the easing, so they play back evenly.
       root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+        { clipPath: waveFrames(x, y, r) },
+        { duration: 900, easing: "linear", pseudoElement: "::view-transition-new(root)" },
       );
       await vt.finished;
     } finally {
