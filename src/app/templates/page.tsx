@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { REPO_URL } from "@/lib/docs/components";
 import { templates } from "@/lib/templates";
+import { RiseText } from "@/registry/opal/rise-text";
 
 export const metadata = {
   title: "Templates | Opal UI",
@@ -18,7 +19,7 @@ export default function TemplatesPage() {
       <SiteHeader />
       <main id="main" className="mx-auto grid w-full max-w-[90rem] flex-1 gap-10 px-4 pb-16 pt-10 sm:px-6">
         <header className="grid max-w-[680px] gap-3">
-          <h1 className="text-5xl font-semibold tracking-[-0.035em]">Templates</h1>
+          <RiseText text="Templates" className="text-5xl font-semibold tracking-[-0.035em]" />
           <p className="text-lg text-muted-foreground text-pretty">
             Whole dashboards made from Opal components, each with its own layout. Open one live, then copy its folder into your app as a starting point.
           </p>

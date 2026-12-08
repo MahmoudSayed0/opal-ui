@@ -7,6 +7,7 @@ import { ActivityFeed } from "@/registry/opal/activity-feed";
 import { DetailDrawer } from "@/registry/opal/detail-drawer";
 import { NotificationCenter, type Notice } from "@/registry/opal/notification-center";
 import { PageHeader } from "@/registry/opal/page-header";
+import { RiseText } from "@/registry/opal/rise-text";
 import { PalettePicker } from "@/registry/opal/palette-picker";
 import { SideDock } from "@/registry/opal/side-dock";
 import { PALETTE_COOKIE, paletteSwatches, palettes, savePref, type Palette } from "@/lib/prefs";
@@ -34,7 +35,7 @@ import { DocsThemeToggle } from "./theme";
 
 function KpiPreview() {
   return (
-    <div className="grid w-full grid-cols-2 gap-4 xl:grid-cols-4">
+    <div className="grid w-full max-w-3xl grid-cols-2 gap-4">
       <KpiTile index={0} tone="sky" label="New leads today" value={48} delta={0.214} note="vs yesterday" chart={<MiniBars values={[31, 39, 48]} />} footer="See leads" />
       <KpiTile index={1} tone="mint" label="Win rate" value={0.372} format={(n) => `${(n * 100).toFixed(1)}%`} delta={-0.018} deltaPoints note="vs last week" chart={<Sparkline values={[0.41, 0.36, 0.39, 0.35, 0.38, 0.37]} />} footer="See deals" />
       <KpiTile index={2} tone="lemon" label="Open tickets" value={17} note="5 waiting on you" chart={<MiniRing share={0.71} />} footer="Open inbox" />
@@ -266,6 +267,12 @@ export const previews: Record<string, () => React.ReactNode> = {
   "side-dock": DockPreview,
   "detail-drawer": DrawerPreview,
   "palette-picker": PalettePreview,
+  "rise-text": () => (
+    <div className="grid justify-items-center gap-4 text-center">
+      <RiseText text="Good morning, Salma" className="text-5xl font-semibold tracking-[-0.03em]" />
+      <RiseText as="p" by="word" delay={0.4} text="Seven deals need you today." className="text-lg text-muted-foreground" />
+    </div>
+  ),
   "page-header": () => (
     <div className="w-full max-w-3xl">
       <PageHeader

@@ -1,3 +1,4 @@
+import { RiseText } from "@/registry/opal/rise-text";
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { docs, REGISTRY_URL } from "@/lib/docs/components";
@@ -9,9 +10,7 @@ export default function DocsHome() {
   return (
     <article className="grid max-w-3xl gap-10 pt-6">
       <header className="grid gap-4">
-        <h1 className="text-5xl font-semibold leading-none tracking-[-0.03em] text-balance">
-          Components for CRM and admin apps
-        </h1>
+        <RiseText text="Components for CRM and admin apps" className="text-5xl font-semibold leading-none tracking-[-0.03em]" />
         <p className="max-w-[680px] text-lg text-muted-foreground text-pretty">
           Glassy, colourful building blocks for dashboards: KPI tiles, pill navigation, status labels and more.
           Copy one into your project with a single command and make it yours. Light and dark, right to left, and

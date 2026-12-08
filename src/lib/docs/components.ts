@@ -28,6 +28,7 @@ export const docs: DocEntry[] = [
   { slug: "nav-pills", title: "Nav pills", group: "Navigation", description: "Pill navigation whose highlight stretches toward the new item, then settles." },
   { slug: "side-dock", title: "Side dock", group: "Navigation", description: "The dark icon rail: a light circle slides to the active item, with badges and tooltips." },
   { slug: "segmented-control", title: "Segmented control", group: "Navigation", description: "Equal width tabs with a sliding highlight and counts." },
+  { slug: "rise-text", title: "Rise text", group: "Foundation", description: "Text whose letters rise out of a mask one after another, like the dashboard titles." },
   { slug: "palette-picker", title: "Palette picker", group: "Foundation", description: "Swatch cards to pick a colour palette, with a sliding selection ring." },
   { slug: "theme-toggle", title: "Theme toggle", group: "Foundation", description: "Light and dark switch: the new theme spreads out of the button as a soft wave." },
   { slug: "notification-center", title: "Notification center", group: "Feedback", description: "A bell with an unread badge that opens a panel of notices." },

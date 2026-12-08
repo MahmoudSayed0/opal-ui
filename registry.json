@@ -470,6 +470,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "rise-text",
+      "type": "registry:ui",
+      "title": "Rise text",
+      "description": "Text whose letters rise out of a mask one after another, like the dashboard titles.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/registry/opal/rise-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

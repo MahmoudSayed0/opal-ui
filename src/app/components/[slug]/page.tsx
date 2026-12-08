@@ -2,15 +2,13 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CaretRight,
-} from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { librariesFor } from "@/lib/docs/libraries";
 import { docs, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
 import { CodeBlock } from "../code-block";
 import { Preview } from "../previews";
 import { Stage } from "../stage";
+import { RiseText } from "@/registry/opal/rise-text";
 import { ContributeLinks } from "../contribute-links";
 
 interface RegistryItem {
@@ -78,9 +76,7 @@ export default async function ComponentPage({
             <CaretRight className="size-3.5" />
             <span>{d.group}</span>
           </nav>
-          <h1 className="text-4xl font-semibold tracking-[-0.03em]">
-            {d.title}
-          </h1>
+          <RiseText key={slug} text={d.title} className="text-4xl font-semibold tracking-[-0.03em]" />
           <p className="max-w-[680px] text-lg text-muted-foreground text-pretty">
             {d.description}
           </p>
@@ -126,33 +122,36 @@ export default async function ComponentPage({
           </ol>
         </section>
 
-        {deps.length > 0 && (
-          <section
-            id="dependencies"
-            className="grid max-w-3xl scroll-mt-24 gap-3"
-          >
-            <h2 className="text-2xl font-semibold tracking-[-0.02em]">
-              Dependencies
-            </h2>
-            <p className="text-muted-foreground">
-              These install with the component:
-            </p>
-            <ul className="flex flex-wrap gap-2">
-              {deps.map((x) => (
-                <li key={x}>
-                  <a
-                    href={`https://www.npmjs.com/package/${x}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-block rounded-full bg-glass-2 px-3 py-1 font-mono text-sm shadow-[inset_0_0_0_1px_var(--op-line-2)] transition-colors duration-300 hover:bg-glass-3"
-                  >
-                    {x}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <section id="built-with" className="grid max-w-3xl scroll-mt-24 gap-4">
+          <div className="grid gap-1">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em]">Built with</h2>
+            <p className="text-muted-foreground">Open source libraries this component stands on. Thank you to their authors.</p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {librariesFor(deps).map((lib) => (
+              <li key={lib.name}>
+                <a
+                  href={lib.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pane group flex h-full items-start gap-3 p-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
+                >
+                  <span className="grid size-10 flex-none place-items-center rounded-[12px] bg-well text-sm font-bold">{lib.name.slice(0, 2)}</span>
+                  <span className="grid min-w-0 flex-1 gap-1">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <b className="font-semibold">{lib.name}</b>
+                      <span className={lib.auto ? "rounded-full bg-success-soft px-2 text-[11px] font-semibold text-success" : "rounded-full bg-well px-2 text-[11px] font-semibold text-muted-foreground"}>
+                        {lib.auto ? "Installs with it" : "Needed in your project"}
+                      </span>
+                    </span>
+                    <span className="text-sm text-muted-foreground">{lib.role}</span>
+                  </span>
+                  <ArrowUpRight className="size-4 flex-none text-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <nav aria-label="More components" className="grid gap-3 sm:grid-cols-2">
           {[

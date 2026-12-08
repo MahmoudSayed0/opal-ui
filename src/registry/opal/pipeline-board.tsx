@@ -84,7 +84,7 @@ export function PipelineBoard({
                   </span>
                 </span>
                 <span className="text-xs font-semibold tabular-nums text-muted-foreground">
-                  <CountUp value={total} format={format} duration={0.6} />
+                  <CountUp value={total} format={(n) => format(Math.round(n))} duration={0.6} />
                 </span>
               </header>
               {list.map((card) => (
