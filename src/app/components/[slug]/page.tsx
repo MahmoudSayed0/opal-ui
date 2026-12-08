@@ -11,7 +11,7 @@ import { docs, REGISTRY_URL, REPO_URL } from "@/lib/docs/components";
 import { CodeBlock } from "../code-block";
 import { Preview } from "../previews";
 import { Stage } from "../stage";
-import { OnThisPage } from "../on-this-page";
+import { ContributeLinks } from "../contribute-links";
 
 interface RegistryItem {
   name: string;
@@ -187,15 +187,8 @@ export default async function ComponentPage({
         </nav>
       </article>
       <aside className="hidden xl:block">
-        <div className="sticky top-[96px] pt-6">
-          <OnThisPage
-            sections={[
-              { id: "preview", label: "Preview" },
-              { id: "installation", label: "Installation" },
-              ...(deps.length
-                ? [{ id: "dependencies", label: "Dependencies" }]
-                : []),
-            ]}
+        <div className="sticky top-[100px] pt-6">
+          <ContributeLinks
             issueUrl={`${REPO_URL}/issues/new?labels=bug&title=${encodeURIComponent(`[${slug}] `)}`}
             featureUrl={`${REPO_URL}/issues/new?labels=enhancement&title=${encodeURIComponent(`[${slug}] Feature request: `)}`}
             editUrl={`${REPO_URL}/edit/main/${files[0]?.path ?? "registry.json"}`}

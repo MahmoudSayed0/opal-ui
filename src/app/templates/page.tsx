@@ -31,7 +31,7 @@ export default function TemplatesPage() {
                 <img
                   src={t.image}
                   alt={`${t.title} template screenshot`}
-                  className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                  className="aspect-[1440/813] w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                 />
               </Link>
               <div className="grid gap-3 px-3 pb-3">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, type ElementType, type ReactNode } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +17,8 @@ const CALM = [0.22, 1, 0.36, 1] as const;
 /**
  * Primary navigation as pills. A dark pill sits under the current item; its two
  * edges travel separately, so it stretches toward the new item and then settles.
- * Pass `href` for links, or handle clicks with `onSelect`.
+ * Pass `href` for links (and `linkAs={Link}` to use your router's link), or
+ * handle clicks with `onSelect`.
  */
 export function NavPills({
   items,
@@ -25,12 +26,15 @@ export function NavPills({
   onSelect,
   label = "Main",
   className,
+  linkAs: LinkTag = "a",
 }: {
   items: NavPillItem[];
   value: string | null;
   onSelect?: (value: string) => void;
   label?: string;
   className?: string;
+  /** Component used for items with `href`, e.g. Next.js `Link`. Defaults to `a`. */
+  linkAs?: ElementType;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const l = useMotionValue(0);
@@ -103,9 +107,9 @@ export function NavPills({
         onClick: () => onSelect?.(item.value),
       };
       return item.href ? (
-        <a key={item.value} href={item.href} {...props}>
+        <LinkTag key={item.value} href={item.href} {...props}>
           {inner}
-        </a>
+        </LinkTag>
       ) : (
         <button key={item.value} type="button" {...props}>
           {inner}
